@@ -2,7 +2,7 @@
 (async () => {
   const $ = s => document.querySelector(s), { t, esc } = Kit;
   const W = {
-    skip: { ar: 'انتقل إلى القائمة', en: 'Skip to the menu' },
+    skip: { ar: 'انتقل إلى القائمة', en: 'Skip to the menu' }, pageTitle: { ar: 'قائمة الطعام', en: 'Menu' },
     sample: { ar: 'مطعم وهمي للعرض: الأطباق والأسعار أمثلة. هذا قالب نبنيه لمطعمك بأطباقك وأسعارك.', en: 'A made-up restaurant for show: the dishes and prices are examples. We build this for your restaurant with your own menu.' },
     sampleLink: { ar: 'عن هذا القالب', en: 'About this template' },
     open: { ar: 'مفتوح الآن', en: 'Open now' }, closed: { ar: 'مغلق الآن', en: 'Closed now' },
@@ -36,7 +36,7 @@
     hdr: { ar: 'طلب جديد', en: 'New order' }, hdrSample: { ar: 'طلب تجريبي من قائمة المطعم النموذجية', en: 'Sample order from the template menu' },
     by: { ar: 'قالب من شام للتقنية', en: 'A template by Techno-Sham' }, hours: { ar: 'ساعات العمل', en: 'Hours' }
   };
-  let M; try { M = await (await fetch('menu.json', { cache: 'no-cache' })).json(); } catch (e) { $('#list').textContent = 'تعذّر تحميل القائمة. / The menu could not load.'; return; }
+  let M; try { M = await (await fetch(document.body.dataset.src || 'menu.json', { cache: 'no-cache' })).json(); Object.assign(W, M.words || {}); } catch (e) { $('#list').textContent = 'تعذّر تحميل القائمة. / The menu could not load.'; return; }
   const cur = M.currency, money = n => Kit.money(n, cur);
   const all = M.categories.flatMap(c => c.items.map(i => ({ ...i, cat: c.id })));
   const byId = id => all.find(i => i.id === id);
@@ -63,7 +63,7 @@
 
   function header() {
     const L = Kit.L, ar = L === 'ar';
-    document.title = `${t(M.name)} | ${ar ? 'قائمة الطعام' : 'Menu'}`;
+    document.title = `${t(M.name)} | ${t(W.pageTitle)}`; if (M.notice) { $('#notice').hidden = false; $('#notice').textContent = t(M.notice); }
     $('#skip').textContent = t(W.skip);
     $('#mark').textContent = t(M.mark); $('#bizName').textContent = t(M.name); $('#tagline').textContent = t(M.tagline);
     const s = openState(), pill = $('#openPill');

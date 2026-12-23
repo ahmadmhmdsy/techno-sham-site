@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://ahmadmhmdsy.github.io/techno-sham-site/';
-const V = '13'; // bump to make browsers load new CSS/JS
+const V = '14'; // bump to make browsers load new CSS/JS
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/projects.json'), 'utf8'));
 const relPath = path.join(ROOT, 'data/releases.json');
 let rel = fs.existsSync(relPath) ? JSON.parse(fs.readFileSync(relPath, 'utf8')) : { repos: {} };
@@ -151,9 +151,26 @@ function shotsBlock(p) {
   const wide = p.platform === 'windows';
   const cap = (i, l) => p.shotNames?.[i] ? p.shotNames[i][l] : null;
   const set = (list, l, cls) => `<div class="shots ${wide ? 'wide' : ''} ${cls}" role="list">${list.map((u, i) => `<figure role="listitem" class="${wide ? 'dev-lap' : 'dev-phone'} shot"><img src="${esc(u)}" alt="${esc(cap(i, l) || (l === 'ar' ? `لقطة شاشة ${i + 1} من ${p.name.ar}` : `Screenshot ${i + 1} of ${p.name.en}`))}" loading="lazy" decoding="async">${cap(i, l) ? `<figcaption>${esc(cap(i, l))}</figcaption>` : ''}</figure>`).join('')}</div>`;
-  const ar = p.shots.ar, en = p.shots.en || p.shots.ar;
+  /* a local screenshot that isn't in the repo yet is left out, so a page never shows a broken image */
+  const have = u => !u.startsWith('../../') || fs.existsSync(path.join(ROOT, u.slice(6)));
+  const ar = p.shots.ar.filter(have), en = (p.shots.en || p.shots.ar).filter(have);
+  if (!ar.length) return '';
   return `<section class="gal" aria-labelledby="galh">${B('h2', p.shotsTitle || { ar: 'لقطات من التطبيق', en: 'Screens from the app' }, 'id="galh"')}${p.shotsNote ? B('p', p.shotsNote, 'class="note"') : ''}
 ${ar === en ? set(ar, 'ar', '') : set(ar, 'ar', 'only-ar') + set(en, 'en', 'only-en')}</section>`;
+}
+function screensBlock(p) {
+  if (!p.screens) return '';
+  const S = p.screens, src = (set, l) => `${S.dir}${set.id}-${set.noTheme ? '' : 'light-'}${l}-x10.jpg`;
+  const seg = (k, opts) => `<div class="seg" role="group" data-k="${k}">${opts.map(([v, lab], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}"${lab.ar ? ` data-en="${esc(esc(lab.en))}"` : ''}>${esc(lab.ar || lab)}</button>`).join('')}</div>`;
+  return `<section class="scr" aria-labelledby="scrh" data-dir="${esc(S.dir)}">${B('h2', { ar: 'شاشات حقيقية من التطبيق', en: 'Real screens from the app' }, 'id="scrh"')}
+${B('p', { ar: 'لقطات من اختبارات واجهة التطبيق لمتجرين تجريبيين ببيانات تجريبية. المربعات مكان صور المنتجات لأن المتجر التجريبي بلا صور.', en: 'Captures from the app\'s interface tests for two sample stores with sample data. The empty boxes stand in for product photos, since the sample stores have none.' }, 'class="note"')}
+<div class="scrbar">
+${seg('l', [['ar', 'العربية'], ['ckb', 'کوردی'], ['en', 'English']])}
+${seg('t', [['light', { ar: 'فاتح', en: 'Light' }], ['dark', { ar: 'داكن', en: 'Dark' }]])}
+${seg('s', [['x10', { ar: 'خط عادي', en: 'Normal text' }], ['x20', { ar: 'خط كبير', en: 'Large text' }]])}
+</div>
+<div class="shots" role="list">${S.sets.map(set => `<figure role="listitem" class="dev-phone shot tall" data-set="${set.id}"${set.noTheme ? ' data-notheme' : ''}><img src="${esc(src(set, 'ar'))}" alt="${esc(set.name.ar)}" data-alt-en="${esc(set.name.en)}" loading="lazy" decoding="async">${B('figcaption', set.name)}</figure>`).join('')}</div>
+</section>`;
 }
 function demoBlock(p) {
   if (!p.demo) return '';
@@ -194,6 +211,7 @@ ${B('p', p.line, 'class="lead"')}</div>
 <div class="pgrid">
 <div class="pcol">
 ${demoBlock(p)}
+${screensBlock(p)}
 ${shotsBlock(p)}
 <section aria-labelledby="whath">${B('h2', { ar: 'ما يقدّمه', en: 'What it does' }, 'id="whath"')}
 <ul class="points">${p.points.map(x => B('li', x)).join('')}</ul>

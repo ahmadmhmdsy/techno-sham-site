@@ -29,3 +29,4 @@ fieldset.opt input{width:20px;height:20px;accent-color:var(--brand)}
 .lines .grow{flex:1}
 .lines small{display:block;color:var(--mut)}
 .peek{margin:6px 0 14px}.peek summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--brand)}
+.notice{background:var(--soft);border-inline-start:4px solid var(--brand);border-radius:10px;padding:10px 14px;margin:12px 0 0;font-size:14.5px}

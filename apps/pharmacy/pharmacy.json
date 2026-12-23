@@ -1,0 +1,56 @@
+{
+  "sample": true,
+  "name": {"ar": "صيدلية الريحان", "en": "Al-Rayhan Pharmacy"},
+  "tagline": {"ar": "منتجات الصحة والعناية اليومية", "en": "Everyday health and care products"},
+  "mark": {"ar": "ر", "en": "R"},
+  "whatsapp": "9647841703018",
+  "currency": {"ar": "د.ع", "en": "IQD"},
+  "timezone": "Asia/Baghdad",
+  "hours": {"open": "09:00", "close": "23:59", "closedDays": []},
+  "minOrder": 5000,
+  "pickup": true,
+  "notice": {"ar": "الأدوية التي تحتاج وصفة طبية لا تُطلب من هنا: أرسل صورة الوصفة في محادثة واتساب نفسها، ويتصل بك الصيدلي.", "en": "Prescription medicines aren't ordered here: send a photo of the prescription in the same WhatsApp chat, and the pharmacist will call you."},
+  "words": {
+    "skip": {"ar": "انتقل إلى المنتجات", "en": "Skip to the products"},
+    "pageTitle": {"ar": "اطلب من الصيدلية", "en": "Order from the pharmacy"},
+    "sample": {"ar": "صيدلية وهمية للعرض: المنتجات والأسعار أمثلة. هذا قالب نبنيه لصيدليتك بمنتجاتك وأسعارك.", "en": "A made-up pharmacy for show: the products and prices are examples. We build this for your pharmacy with your own products."},
+    "search": {"ar": "ابحث عن منتج", "en": "Search for a product"},
+    "noHits": {"ar": "لا يوجد منتج بهذا الاسم.", "en": "No product by that name."},
+    "cats": {"ar": "أقسام الصيدلية", "en": "Pharmacy sections"},
+    "soldOut": {"ar": "غير متوفر", "en": "Not in stock"},
+    "itemNote": {"ar": "ملاحظة على هذا المنتج (اختياري)", "en": "Note for this product (optional)"},
+    "items": {"one": "منتج واحد", "two": "منتجان", "few": "منتجات", "many": "منتجاً", "en1": "item", "en": "items"},
+    "cnote": {"ar": "ملاحظة للصيدلية (اختياري)", "en": "Note for the pharmacy (optional)"},
+    "send": {"ar": "أرسل الطلب على واتساب", "en": "Send the order on WhatsApp"},
+    "sendNote": {"ar": "يُفتح واتساب والرسالة جاهزة، وتضغط أنت إرسال. يتصل الصيدلي ليؤكد التوفر. الدفع عند الاستلام.", "en": "WhatsApp opens with the message ready, and you press send. The pharmacist calls to confirm stock. You pay on delivery."},
+    "sendNoteSample": {"ar": "هذه صيدلية وهمية، فتصلنا الرسالة نحن في شام للتقنية لا صيدلية. هكذا تبدو الرسالة التي تستلمها صيدليتك.", "en": "This pharmacy is made up, so the message reaches us at Techno-Sham, not a pharmacy. This is how the message to your pharmacy looks."},
+    "hdrSample": {"ar": "طلب تجريبي من قالب الصيدلية", "en": "Sample order from the pharmacy template"}
+  },
+  "zones": [
+    {"id": "z1", "name": {"ar": "المنطقة القريبة (حتى 3 كم)", "en": "Nearby (up to 3 km)"}, "fee": 1500},
+    {"id": "z2", "name": {"ar": "المنطقة الوسطى (3 إلى 7 كم)", "en": "Middle (3 to 7 km)"}, "fee": 2500},
+    {"id": "z3", "name": {"ar": "المنطقة البعيدة (7 إلى 12 كم)", "en": "Far (7 to 12 km)"}, "fee": 4000}
+  ],
+  "categories": [
+    {"id": "skin", "name": {"ar": "العناية بالبشرة", "en": "Skin care"}, "items": [
+      {"id": "sun", "name": {"ar": "واقي شمس SPF 50", "en": "Sunscreen SPF 50"}, "desc": {"ar": "عبوة 50 مل.", "en": "50 ml tube."}, "price": 12000},
+      {"id": "moist", "name": {"ar": "كريم مرطّب", "en": "Moisturizing cream"}, "desc": {"ar": "للبشرة الجافة، عبوة 100 مل.", "en": "For dry skin, 100 ml."}, "price": 8000},
+      {"id": "wash", "name": {"ar": "غسول للوجه", "en": "Face wash"}, "desc": {"ar": "عبوة 150 مل.", "en": "150 ml."}, "price": 9500}
+    ]},
+    {"id": "baby", "name": {"ar": "العناية بالطفل", "en": "Baby care"}, "items": [
+      {"id": "diapers", "name": {"ar": "حفاضات أطفال", "en": "Baby diapers"}, "desc": {"ar": "عبوة كبيرة.", "en": "Large pack."}, "price": 14000,
+        "options": [{"id": "size", "name": {"ar": "المقاس", "en": "Size"}, "type": "one", "choices": [{"name": {"ar": "3", "en": "3"}, "add": 0}, {"name": {"ar": "4", "en": "4"}, "add": 0}, {"name": {"ar": "5", "en": "5"}, "add": 1000}]}]},
+      {"id": "wipes", "name": {"ar": "مناديل مبللة", "en": "Baby wipes"}, "desc": {"ar": "80 منديلاً.", "en": "80 wipes."}, "price": 3000},
+      {"id": "rash", "name": {"ar": "كريم للتسلّخات", "en": "Diaper rash cream"}, "price": 6000, "soldOut": true}
+    ]},
+    {"id": "devices", "name": {"ar": "أجهزة منزلية", "en": "Home devices"}, "items": [
+      {"id": "thermo", "name": {"ar": "ميزان حرارة رقمي", "en": "Digital thermometer"}, "price": 7500},
+      {"id": "bp", "name": {"ar": "جهاز قياس الضغط للذراع", "en": "Upper-arm blood pressure monitor"}, "price": 45000},
+      {"id": "masks", "name": {"ar": "كمامات طبية", "en": "Medical masks"}, "desc": {"ar": "علبة 50 كمامة.", "en": "Box of 50."}, "price": 5000}
+    ]},
+    {"id": "vit", "name": {"ar": "فيتامينات", "en": "Vitamins"}, "items": [
+      {"id": "vitc", "name": {"ar": "فيتامين C فوّار", "en": "Effervescent vitamin C"}, "desc": {"ar": "أنبوب 20 قرصاً.", "en": "Tube of 20 tablets."}, "price": 6000},
+      {"id": "multi", "name": {"ar": "فيتامينات متعددة", "en": "Multivitamins"}, "desc": {"ar": "علبة 30 قرصاً.", "en": "Box of 30 tablets."}, "price": 15000}
+    ]}
+  ]
+}

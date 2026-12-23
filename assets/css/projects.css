@@ -83,3 +83,10 @@ html[lang=ar] .only-en,html[lang=en] .only-ar{display:none}
 .demo.phone iframe{height:min(80svh,760px)}
 .ask .acts{display:flex;flex-wrap:wrap;gap:10px}
 .gal .note{margin-top:-4px}
+/* shop screens gallery */
+.scrbar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 16px}
+.scrbar .seg{display:inline-flex;border:1px solid var(--eng2);border-radius:12px;overflow:hidden}
+.scrbar .seg button{min-height:44px;padding:6px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer;font:inherit;font-weight:600}
+.scrbar .seg button+button{border-inline-start:1px solid var(--eng2)}
+.scrbar .seg button[aria-pressed=true]{background:var(--eng);color:#05211d}
+.scr .shot.tall{aspect-ratio:9/19.5}

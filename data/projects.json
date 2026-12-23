@@ -234,6 +234,228 @@
    }
   },
   {
+   "id": "pharmacy",
+   "group": "product",
+   "status": "template",
+   "platform": "web",
+   "icon": "../../assets/work/icons/pharmacy.svg",
+   "name": {
+    "ar": "طلب من الصيدلية",
+    "en": "Pharmacy ordering"
+   },
+   "line": {
+    "ar": "صفحة يطلب منها الزبون منتجات الصيدلية اليومية، فيصل الطلب إلى واتساب الصيدلية، ويؤكد الصيدلي التوفر.",
+    "en": "A page where customers order everyday pharmacy products, the order lands in the pharmacy's WhatsApp, and the pharmacist confirms stock."
+   },
+   "points": [
+    {
+     "ar": "أقسام وبحث، ومقاسات للمنتجات التي تحتاجها، و«غير متوفر» حين ينفد المنتج.",
+     "en": "Sections, search, sizes where a product needs them, and \"not in stock\" when it runs out."
+    },
+    {
+     "ar": "مناطق توصيل بأجورها، أو استلام من الصيدلية، وحدّ أدنى للطلب.",
+     "en": "Delivery areas with their fees, or pickup, and a minimum order."
+    },
+    {
+     "ar": "الأدوية التي تحتاج وصفة لا تُطلب من الصفحة: يرسل الزبون صورة الوصفة في واتساب، ويتصل الصيدلي.",
+     "en": "Prescription medicines aren't ordered on the page: the customer sends a photo of the prescription on WhatsApp, and the pharmacist calls."
+    },
+    {
+     "ar": "يعرض «مفتوح الآن» أو «مغلق» حسب ساعات العمل.",
+     "en": "Shows open or closed from your opening hours."
+    },
+    {
+     "ar": "الدفع عند الاستلام، وبالعربية والإنجليزية.",
+     "en": "Cash on delivery, in Arabic and English."
+    }
+   ],
+   "how": [
+    {
+     "ar": "يفتح الزبون الرابط ويبحث عن المنتج.",
+     "en": "The customer opens the link and searches for the product."
+    },
+    {
+     "ar": "يضيف المنتجات إلى السلة، ويرى المجموع وأجرة التوصيل.",
+     "en": "They add products to the cart and see the total and delivery fee."
+    },
+    {
+     "ar": "يكتب اسمه ورقمه والمنطقة وأقرب نقطة دالّة، ثم يضغط إرسال.",
+     "en": "They enter their name, number, area and nearest landmark, then press send."
+    },
+    {
+     "ar": "يصل الطلب إلى واتساب الصيدلية، فيتصل الصيدلي ليؤكد التوفر.",
+     "en": "The order lands in the pharmacy's WhatsApp, and the pharmacist calls to confirm stock."
+    }
+   ],
+   "tailor": [
+    {
+     "ar": "منتجاتك وأسعارك وصورها.",
+     "en": "Your products, prices and photos."
+    },
+    {
+     "ar": "اسم الصيدلية وألوانها وشعارها.",
+     "en": "The pharmacy's name, colors and logo."
+    },
+    {
+     "ar": "مناطق التوصيل وأجورها، وساعات العمل.",
+     "en": "Delivery areas, fees and opening hours."
+    },
+    {
+     "ar": "رقم واتساب الصيدلية الذي تصله الطلبات.",
+     "en": "The pharmacy's WhatsApp number for orders."
+    },
+    {
+     "ar": "الأسعار كلها في ملف واحد، فتغييرها سهل، أو نغيّرها لك.",
+     "en": "All prices sit in one file, so changing them is easy, or we change them for you."
+    }
+   ],
+   "requires": {
+    "ar": "أي هاتف أو حاسوب فيه متصفح، وواتساب عند الزبون والصيدلية.",
+    "en": "Any phone or computer with a browser, and WhatsApp for the customer and the pharmacy."
+   },
+   "demo": "../../apps/pharmacy/",
+   "demoPhone": true,
+   "demoNote": {
+    "ar": "صيدلية وهمية للعرض. جرّب الطلب كاملاً: الطلب التجريبي يصلنا نحن على واتساب، لا صيدلية.",
+    "en": "A made-up pharmacy for show. Try a full order: the sample order reaches us on WhatsApp, not a pharmacy."
+   },
+   "shots": {
+    "ar": [
+     "../../assets/work/pharmacy-ar.jpg"
+    ],
+    "en": [
+     "../../assets/work/pharmacy-en.jpg"
+    ]
+   },
+   "shotsTitle": {
+    "ar": "شاشة من القالب",
+    "en": "A screen from the template"
+   },
+   "askLine": {
+    "ar": "تريد صفحة طلب مثلها لصيدليتك؟",
+    "en": "Want an ordering page like this for your pharmacy?"
+   },
+   "askBtn": {
+    "ar": "أريد صفحة لصيدليتي",
+    "en": "I want one for my pharmacy"
+   },
+   "askMsg": {
+    "ar": "مرحباً، أريد صفحة طلب لصيدليتي.",
+    "en": "Hello, I want an ordering page for my pharmacy."
+   }
+  },
+  {
+   "id": "salon",
+   "group": "product",
+   "status": "template",
+   "platform": "web",
+   "icon": "../../assets/work/icons/salon.svg",
+   "name": {
+    "ar": "حجز موعد في الصالون",
+    "en": "Salon booking"
+   },
+   "line": {
+    "ar": "صفحة تختار منها الزبونة الخدمة والموظفة والوقت المتاح، ويؤكد الصالون الموعد على واتساب.",
+    "en": "A page where customers pick a service, a stylist and an open time, and the salon confirms on WhatsApp."
+   },
+   "points": [
+    {
+     "ar": "خدمات بمدتها وسعرها، مقسّمة إلى أقسام.",
+     "en": "Services with their length and price, in sections."
+    },
+    {
+     "ar": "لكل موظفة خدماتها وأيامها وساعاتها، أو «أي موظفة متاحة».",
+     "en": "Each stylist has her own services, days and hours, or \"anyone free\"."
+    },
+    {
+     "ar": "لا يظهر إلا الوقت الذي تتسع له الخدمة كاملة.",
+     "en": "Only times that fit the whole service are shown."
+    },
+    {
+     "ar": "التأكيد بيد الصالون: الطلب يصل إلى واتساب، والصالون يرد بالموعد.",
+     "en": "The salon stays in charge: the request lands in WhatsApp, and the salon replies with the time."
+    },
+    {
+     "ar": "بالعربية والإنجليزية.",
+     "en": "In Arabic and English."
+    }
+   ],
+   "how": [
+    {
+     "ar": "تختار الزبونة الخدمة.",
+     "en": "The customer picks a service."
+    },
+    {
+     "ar": "تختار الموظفة أو «أي موظفة متاحة»، ثم اليوم والوقت.",
+     "en": "She picks a stylist or \"anyone free\", then a day and time."
+    },
+    {
+     "ar": "تكتب اسمها ورقمها، ثم ترسل.",
+     "en": "She enters her name and number, then sends."
+    },
+    {
+     "ar": "يرد الصالون على واتساب ليؤكد الوقت أو يقترح غيره.",
+     "en": "The salon replies on WhatsApp to confirm the time or offer another."
+    }
+   ],
+   "tailor": [
+    {
+     "ar": "خدماتك وأسعارها ومدة كل خدمة.",
+     "en": "Your services, prices and how long each takes."
+    },
+    {
+     "ar": "الموظفات، وما تقدّمه كل واحدة، وأيامها وساعاتها.",
+     "en": "Your stylists, what each one does, and her days and hours."
+    },
+    {
+     "ar": "اسم الصالون وألوانه وعنوانه.",
+     "en": "The salon's name, colors and address."
+    },
+    {
+     "ar": "رقم واتساب الصالون.",
+     "en": "The salon's WhatsApp number."
+    },
+    {
+     "ar": "وحين تحتاج، نضيف لوحة تخفي الأوقات المحجوزة.",
+     "en": "And when you need it, we add a dashboard that hides booked times."
+    }
+   ],
+   "requires": {
+    "ar": "أي هاتف أو حاسوب فيه متصفح، وواتساب عند الزبونة والصالون.",
+    "en": "Any phone or computer with a browser, and WhatsApp for the customer and the salon."
+   },
+   "demo": "../../apps/salon/",
+   "demoPhone": true,
+   "demoNote": {
+    "ar": "صالون وهمي للعرض. جرّب الطلب كاملاً: الطلب التجريبي يصلنا نحن على واتساب، لا صالوناً.",
+    "en": "A made-up salon for show. Try a full request: the sample request reaches us on WhatsApp, not a salon."
+   },
+   "shots": {
+    "ar": [
+     "../../assets/work/salon-ar.jpg"
+    ],
+    "en": [
+     "../../assets/work/salon-en.jpg"
+    ]
+   },
+   "shotsTitle": {
+    "ar": "شاشة من القالب",
+    "en": "A screen from the template"
+   },
+   "askLine": {
+    "ar": "تريد صفحة حجز مثلها لصالونك؟",
+    "en": "Want a booking page like this for your salon?"
+   },
+   "askBtn": {
+    "ar": "أريد صفحة لصالوني",
+    "en": "I want one for my salon"
+   },
+   "askMsg": {
+    "ar": "مرحباً، أريد صفحة حجز مواعيد لصالوني.",
+    "en": "Hello, I want an appointment booking page for my salon."
+   }
+  },
+  {
    "id": "shop",
    "group": "product",
    "status": "progress",
@@ -344,6 +566,33 @@
    "askMsg": {
     "ar": "مرحباً، أريد تطبيق متجر لعملي.",
     "en": "Hello, I want a shop app for my business."
+   },
+   "screens": {
+    "dir": "../../assets/work/shop/screens/",
+    "sets": [
+     {
+      "id": "store1",
+      "name": {
+       "ar": "متجر تجريبي بالأزرق",
+       "en": "Sample store in blue"
+      }
+     },
+     {
+      "id": "store2",
+      "name": {
+       "ar": "متجر تجريبي بالنحاسي",
+       "en": "Sample store in copper"
+      }
+     },
+     {
+      "id": "settings",
+      "noTheme": true,
+      "name": {
+       "ar": "طلباتي والإعدادات",
+       "en": "My orders and settings"
+      }
+     }
+    ]
    }
   },
   {

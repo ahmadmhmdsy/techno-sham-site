@@ -26,5 +26,17 @@ function osNote() { const n = document.querySelector('.osnote'); if (!n) return;
   n.textContent = t; n.hidden = !t; }
 /* buttons with a WhatsApp message in each language swap their address with the language */
 function hrefs(L) { document.querySelectorAll('[data-href-en]').forEach(a => { if (!a.dataset.hrefAr) a.dataset.hrefAr = a.getAttribute('href'); a.setAttribute('href', L === 'ar' ? a.dataset.hrefAr : a.dataset.hrefEn); }); }
+/* shop screens: pick language, light or dark, and text size */
+const scr = document.querySelector('section.scr'); let scrLangPicked = false;
+function scrShow() { if (!scr) return; const v = k => scr.querySelector(`[data-k="${k}"] [aria-pressed="true"]`).dataset.v;
+  const l = v('l'), th = v('t'), sz = v('s');
+  scr.querySelectorAll('figure[data-set]').forEach(f => { const img = f.querySelector('img');
+    img.src = scr.dataset.dir + f.dataset.set + '-' + (f.hasAttribute('data-notheme') ? '' : th + '-') + l + '-' + sz + '.jpg';
+    if (!img.dataset.altAr) img.dataset.altAr = img.alt; img.alt = TS.L === 'ar' ? img.dataset.altAr : img.dataset.altEn; }); }
+function scrPick(k, val) { scr.querySelectorAll(`[data-k="${k}"] button`).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === val)); scrShow(); }
+if (scr) {
+  scr.addEventListener('click', e => { const b = e.target.closest('.seg button'); if (!b) return; const k = b.parentElement.dataset.k; if (k === 'l') scrLangPicked = true; scrPick(k, b.dataset.v); });
+  TS.onLang(L => { if (!scrLangPicked) scrPick('l', L === 'ar' ? 'ar' : 'en'); else scrShow(); });
+}
 TS.onLang(osNote); TS.onLang(hrefs); TS.apply();
 }
