@@ -2,7 +2,7 @@
 
 {
 const NAMES={rete:{ar:'الرئيسية',en:'Home'},work:{ar:'أعمالنا',en:'Our work'},build:{ar:'كيف نعمل',en:'How we work'},svc:{ar:'خدماتنا',en:'Services'},start:{ar:'اطلب مشروعك',en:'Start a project',keep:true}};
-TS.nav(['work','build','svc','start'].map(k=>['#'+k,NAMES[k]]));
+TS.nav([['#work',NAMES.work],['projects/',{ar:'كل المشاريع',en:'All projects'}],['#svc',NAMES.svc],['#start',NAMES.start]]);
 const $=s=>document.querySelector(s), P=TS.projects, cv=$('#sky'), cx=cv.getContext('2d');
 const CH=[...document.querySelectorAll('.ch')];
 const E={ring:$('#ring'),rcopy:$('#rcopy'),cue:$('#cue'),nodes:$('#nodes'),slot:$('#slot'),code:$('#code'),rail:$('#rail'),card:$('#card')};
@@ -82,7 +82,7 @@ document.addEventListener('visibilitychange',kick);
 let openI=-1;
 function openCard(i){const n=nodes[i],c=E.card;openI=i;NB.forEach((b,k)=>b.setAttribute('aria-expanded',k===i));
  const ar=TS.L==='ar';
- c.innerHTML=TICKS+`<button class="ts-btn cls" type="button" id="cls">${ar?'إغلاق':'Close'}</button>`+(n.p?`<h2 class="disp" id="cardT">${TS.t(n.p.name)}</h2><p class="star">${starLine(n.s)}</p><p>${TS.t(n.p.line)}</p><p class="note">${TS.t(n.p.tag)}</p><div class="dvw">${TS.device(n.p)}</div>`:`<h2 class="disp" id="cardT">${ar?'هذا النجم ينتظر مشروعك':'This star is waiting for your project'}</h2><p class="star">${starLine(n.s)}</p><p>${ar?'أخبرنا بما تحتاج، ونضيف نجمك إلى السماء.':'Tell us what you need, and we\u2019ll add your star to the sky.'}</p><a class="ts-btn wa" href="#start">${ar?'صف مشروعك':'Describe your project'}</a>`);
+ c.innerHTML=TICKS+`<button class="ts-btn cls" type="button" id="cls">${ar?'إغلاق':'Close'}</button>`+(n.p?`<h2 class="disp" id="cardT">${TS.t(n.p.name)}</h2><p class="star">${starLine(n.s)}</p><p>${TS.t(n.p.line)}</p><p class="note">${TS.t(n.p.tag)}</p><div class="dvw">${TS.device(n.p)}</div>${n.p.page?`<a class="ts-btn wa" href="projects/${n.p.page}/">${ar?'صفحة المشروع والتنزيل':'Project page and download'}</a>`:''}`:`<h2 class="disp" id="cardT">${ar?'هذا النجم ينتظر مشروعك':'This star is waiting for your project'}</h2><p class="star">${starLine(n.s)}</p><p>${ar?'أخبرنا بما تحتاج، ونضيف نجمك إلى السماء.':'Tell us what you need, and we\u2019ll add your star to the sky.'}</p><a class="ts-btn wa" href="#start">${ar?'صف مشروعك':'Describe your project'}</a>`);
  c.inert=false;c.classList.add('open');$('#cls').addEventListener('click',closeCard);$('#cls').focus();}
 function closeCard(){E.card.classList.remove('open');E.card.inert=true;const b=NB[openI];openI=-1;NB.forEach(x=>x.setAttribute('aria-expanded','false'));b&&b.focus({preventScroll:true});}
 E.nodes.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openCard(+b.dataset.i);});
@@ -93,7 +93,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&openI>=0)closeCard();});
 let wcur=-1;
 function workHeight(){$('#work').style.height=(P.length*(innerWidth<900?60:70)+30)+'vh';}
 function showWork(i){const p=P[i],tx=$('#txt'),ar=TS.L==='ar',re=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#txt .prog')?i:-1;tx.classList.add('out');
- setTimeout(()=>{$('#txtIn').innerHTML=`<h2 class="disp">${TS.t(p.name)}</h2><div class="tag">${TS.t(p.tag)}</div><p>${TS.t(p.line)}</p><a class="ts-btn" href="#start">${ar?'أريد مثله لعملي':'I want one like this'}</a><div class="prog" role="group" aria-label="${ar?'الأعمال':'Projects'}">${P.map((q,k)=>`<button type="button" data-w="${k}" aria-label="${TS.esc(TS.t(q.name))}"${k===i?' aria-current="true" class="on"':''}></button>`).join('')}</div>`;tx.classList.remove('out');
+ setTimeout(()=>{$('#txtIn').innerHTML=`<h2 class="disp">${TS.t(p.name)}</h2><div class="tag">${TS.t(p.tag)}</div><p>${TS.t(p.line)}</p><div class="acts">${p.page?`<a class="ts-btn" href="projects/${p.page}/">${ar?'صفحة المشروع والتنزيل':'Project page and download'}</a>`:''}<a class="ts-btn" href="#start">${ar?'أريد مثله لعملي':'I want one like this'}</a></div><div class="prog" role="group" aria-label="${ar?'الأعمال':'Projects'}">${P.map((q,k)=>`<button type="button" data-w="${k}" aria-label="${TS.esc(TS.t(q.name))}"${k===i?' aria-current="true" class="on"':''}></button>`).join('')}</div>`;tx.classList.remove('out');
   if(re>=0){const b=$(`#txt .prog [data-w="${re}"]`);b&&b.focus({preventScroll:true});}},TS.RM?0:180);
  E.slot.innerHTML=TS.device(p);
  if(!TS.RM&&E.slot.animate)E.slot.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'});}

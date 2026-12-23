@@ -1,0 +1,42 @@
+# Checks each project's latest GitHub release once a day and rebuilds the project pages,
+# so every Download button points at the newest file. Free: it runs on GitHub's own machines.
+# Run it by hand from the Actions tab ("Run workflow") right after publishing a release.
+name: Update releases
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day at 03:17 UTC (06:17 in Baghdad)
+  workflow_dispatch:
+  repository_dispatch:
+    types: [release-published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: releases
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch latest releases and rebuild project pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build.mjs --fetch
+      - name: Save the changes, if any
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data projects
+          if git diff --cached --quiet; then
+            echo "No new releases."
+          else
+            git commit -m "Update release links"
+            git push
+          fi

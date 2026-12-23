@@ -21,17 +21,30 @@ window.TS = (() => {
   const wa = { ar: 'راسلنا على واتساب', en: 'Message us on WhatsApp' };
   const waNone = { ar: 'اكتب طلبك', en: 'Write your request' };
 
+  // The projects in the "Our work" chapter and on the stars, in this order. Full details live in data/projects.json.
+  // shot: a screenshot (one address, or one per language). page: the project's own page under projects/.
+  const G = 'https://ahmadmhmdsy.github.io/';
   const projects = [
-    { id: 'sirrak', kind: 'android', name: { ar: 'سِرّك', en: 'Sirrak' },
+    { id: 'sirrak', kind: 'android', page: 'sirrak', name: { ar: 'سِرّك', en: 'Sirrak' },
       line: { ar: 'مساعد ذكي بالعربية يعمل دون إنترنت، ولا يرفع شيئاً من بياناتك.', en: 'An Arabic AI assistant that works offline and uploads nothing.' },
       tag: { ar: 'تطبيق أندرويد · ذكاء اصطناعي على الجهاز', en: 'Android app · on-device AI' },
-      shot: '' /* e.g. 'assets/work/sirrak.webp' (phone screenshot, 9:19). Empty = drawn screen */ },
-    { id: 'sigha', kind: 'android', name: { ar: 'صيغة', en: 'Sigha' },
+      shot: G + 'sirrak/assets/screenshots/01-home-ar.png' },
+    { id: 'midad', kind: 'android', page: 'midad', name: { ar: 'مداد ستوديو', en: 'Midad Studio' },
+      line: { ar: 'تعديل الصور والكولاج والقوالب والفيديو، وإزالة الخلفية على الهاتف نفسه.', en: 'Photo editing, collages, templates and video, with background removal on the phone itself.' },
+      tag: { ar: 'تطبيق أندرويد · صور وتصميم', en: 'Android app · photos and design' },
+      shot: G + 'midad-studio/store/screenshots-v023/01-home.png' },
+    { id: 'sabeel', kind: 'android', page: 'sabeel', name: { ar: 'سبيل', en: 'Sabeel' },
+      line: { ar: 'عدّاد خطوات ومتتبّع للمشي والجري، دون إنترنت ودون إعلانات.', en: 'A step counter and walk tracker, with no internet and no ads.' },
+      tag: { ar: 'تطبيق أندرويد · مشي وجري', en: 'Android app · walking and running' },
+      shot: { ar: G + 'sabeel-steps/assets/screenshots/home-ar.png', en: G + 'sabeel-steps/assets/screenshots/home-en.png' } },
+    { id: 'sigha', kind: 'android', page: 'sigha', name: { ar: 'صيغة', en: 'Sigha' },
       line: { ar: 'يحوّل ملفاتك على هاتفك نفسه، فلا تغادر مستنداتك الخاصة جهازك.', en: 'Converts files on the phone itself, so private documents never leave it.' },
-      tag: { ar: 'تطبيق أندرويد · أدوات ملفات', en: 'Android app · file tools' }, shot: '' },
-    { id: 'bookera', kind: 'android', name: { ar: 'BookEra', en: 'BookEra' },
-      line: { ar: 'قارئ كتب ومستندات بالعربية والإنجليزية، يعمل دون إنترنت.', en: 'An offline book and document reader for Arabic and English.' },
-      tag: { ar: 'تطبيق أندرويد · قراءة', en: 'Android app · reading' }, shot: '' },
+      tag: { ar: 'تطبيق أندرويد · أدوات ملفات', en: 'Android app · file tools' },
+      shot: { ar: G + 'sigha/assets/shots/sigha-home-arabic.png', en: G + 'sigha/assets/shots/sigha-home-english.png' } },
+    { id: 'sada', kind: 'web', page: 'sada', name: { ar: 'صدى', en: 'Sada' },
+      line: { ar: 'يحوّل الكلام العربي إلى نص على حاسوبك، دون إنترنت.', en: 'Turns Arabic speech into text on your computer, offline.' },
+      tag: { ar: 'برنامج ويندوز · من الكلام إلى النص', en: 'Windows app · speech to text' },
+      shot: G + 'sada/assets/sada-main.png' },
     { id: 'clinic', kind: 'web', name: { ar: 'حجز العيادة', en: 'Clinic booking' },
       line: { ar: 'موقع حجز لعيادة: ثلاث نقرات من الصفحة الأولى إلى موعد مؤكد.', en: 'A clinic booking site: three taps from the home page to a confirmed visit.' },
       tag: { ar: 'تطبيق ويب · نسخة تجريبية لعيادة وهمية', en: 'Web app · demo build, made-up clinic' }, shot: '' },
@@ -39,6 +52,7 @@ window.TS = (() => {
       line: { ar: 'قائمة طعام على الإنترنت ترسل الطلب مباشرة إلى واتساب المطعم.', en: 'An online menu that sends each order straight to the restaurant\u2019s WhatsApp.' },
       tag: { ar: 'موقع · نسخة تجريبية لمطعم وهمي', en: 'Website · demo build, made-up restaurant' }, shot: '' }
   ];
+
 
   const services = [
     { n: { ar: 'موقع تعريفي لشركتك', en: 'A company website' }, d: { ar: 'صفحات سريعة بالعربية والإنجليزية، مهيّأة للظهور في البحث وتعمل على الهاتف.', en: 'Fast pages in Arabic and English, built to be found in search and to work on phones.' } },
@@ -60,7 +74,7 @@ window.TS = (() => {
   function screen(id) {
     const ar = L === 'ar';
     const pj = projects.find(p => p.id === id);
-    if (pj && pj.shot) return `<img src="${esc(pj.shot)}" alt="${esc(ar ? 'لقطة شاشة من ' + t(pj.name) : 'Screenshot of ' + t(pj.name))}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top" loading="lazy">`;
+    if (pj && pj.shot) return `<img src="${esc(t(pj.shot))}" alt="${esc(ar ? 'لقطة شاشة من ' + t(pj.name) : 'Screenshot of ' + t(pj.name))}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top" loading="lazy">`;
     switch (id) {
       case 'sirrak': return `<div class="sc-bar">${ar ? 'سِرّك' : 'Sirrak'}<small>${ar ? 'دون إنترنت' : 'offline'}</small></div>
         <div class="bub me">${ar ? 'لخّص لي هذه الرسالة' : 'Summarize this message for me'}</div>
@@ -103,7 +117,7 @@ window.TS = (() => {
     document.querySelectorAll('[data-screen]').forEach(el => {
       const s = el.querySelector('.screen'); if (s) s.outerHTML = scr(el.dataset.screen);
     });
-    document.title = L === 'ar' ? 'شام للتقنية | مواقع وتطبيقات لعملك في العراق' : 'Techno-Sham | Websites and apps for your business in Iraq';
+    const de = document.documentElement.dataset; document.title = L === 'ar' ? (de.titleAr || 'شام للتقنية | مواقع وتطبيقات لعملك في العراق') : (de.titleEn || 'Techno-Sham | Websites and apps for your business in Iraq');
     document.querySelectorAll('[data-label-en]').forEach(el => {
       if (!el.hasAttribute('data-label-ar')) el.setAttribute('data-label-ar', el.getAttribute('aria-label') || '');
       el.setAttribute('aria-label', L === 'ar' ? el.getAttribute('data-label-ar') : el.getAttribute('data-label-en'));
@@ -116,7 +130,7 @@ window.TS = (() => {
   function nav(links = [], opts = {}) {
     const n = document.createElement('nav');
     n.className = 'ts-nav'; n.setAttribute('aria-label', 'القائمة الرئيسية'); n.setAttribute('data-label-en', 'Main menu');
-    n.innerHTML = `<a class="ts-logo" href="#top">${logo}<span data-en="Techno-Sham">شام للتقنية</span></a>
+    n.innerHTML = `<a class="ts-logo" href="${opts.home || '#top'}">${logo}<span data-en="Techno-Sham">شام للتقنية</span></a>
       <div class="ts-links">${links.map(([h, o]) => `<a href="${h}"${o.keep ? ' class="keep"' : ''} data-en="${o.en}">${o.ar}</a>`).join('')}</div>
       <button class="ts-btn ts-lang" id="tsLang" type="button">EN</button>
       ${opts.noWa ? '' : `<a class="ts-btn wa" id="navWa" href="${waLink('')}" data-en="WhatsApp">واتساب</a>`}`;

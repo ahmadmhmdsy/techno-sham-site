@@ -21,6 +21,15 @@ Everything a non-developer changes is in `assets/js/content.js`:
 - `projects`: name, one-line description and tag in Arabic and English, and `shot`, the path to a real screenshot (see `assets/work/README.md`).
 - `services` and `steps`: the services dial and the four stages in "How we work".
 
+## Project pages and downloads
+
+- `data/projects.json` lists every project: its text in Arabic and English, screenshots, live demo, GitHub repo and which release file the Download button uses. The Lab list is at its end.
+- `node scripts/build.mjs` writes `projects/index.html` (all projects) and one page per project in `projects/<id>/`. Run it after editing `projects.json`.
+- `.github/workflows/releases.yml` runs every day at 06:17 Baghdad time. It asks GitHub for each repo's latest full release (`node scripts/build.mjs --fetch`), updates `data/releases.json` and the pages, and commits them, so Download always points at the newest file. Run it by hand from the Actions tab right after you publish a release.
+- Download buttons link to the exact file of the latest release, so file names can change between versions. Releases marked "pre-release" or "draft" are skipped.
+- A project with no release yet (BookEra, Rafiq) shows "no version yet" and a GitHub link; its Download button appears by itself after its first release and the next daily run.
+- `status` in `projects.json`: `released`, `early` (early version note), `test` (test version note), `progress` (no release yet) or `demo` (runs in the browser).
+
 ## Run it locally
 
 Open `index.html` in a browser, or serve the folder:
