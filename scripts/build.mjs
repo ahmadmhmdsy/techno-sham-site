@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://ahmadmhmdsy.github.io/techno-sham-site/';
-const V = '12'; // bump to make browsers load new CSS/JS
+const V = '13'; // bump to make browsers load new CSS/JS
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/projects.json'), 'utf8'));
 const relPath = path.join(ROOT, 'data/releases.json');
 let rel = fs.existsSync(relPath) ? JSON.parse(fs.readFileSync(relPath, 'utf8')) : { repos: {} };

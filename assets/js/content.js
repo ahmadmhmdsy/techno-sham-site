@@ -6,7 +6,7 @@ window.SITE = {
   whatsapp: '9647841703018',
   // shown in the contact block and footer
   phone: '+964 784 170 3018',
-  email: 'ahmad2002bc@gmail.com',
+  email: 'techno.sham.co@gmail.com',
   city: { ar: '', en: '' }
 };
 window.TS = (() => {
