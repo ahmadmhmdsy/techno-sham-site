@@ -1,0 +1,42 @@
+{
+  "sample": true,
+  "name": {"ar": "مطبخ الياسمين", "en": "Yasmine Kitchen"},
+  "tagline": {"ar": "مشاوٍ ومقبلات شامية", "en": "Levantine grills and mezze"},
+  "mark": {"ar": "ي", "en": "Y"},
+  "whatsapp": "9647841703018",
+  "currency": {"ar": "د.ع", "en": "IQD"},
+  "timezone": "Asia/Baghdad",
+  "hours": {"open": "11:00", "close": "23:30", "closedDays": [5]},
+  "minOrder": 10000,
+  "pickup": true,
+  "zones": [
+    {"id": "z1", "name": {"ar": "المنطقة القريبة (حتى 3 كم)", "en": "Nearby (up to 3 km)"}, "fee": 2000},
+    {"id": "z2", "name": {"ar": "المنطقة الوسطى (3 إلى 7 كم)", "en": "Middle (3 to 7 km)"}, "fee": 3000},
+    {"id": "z3", "name": {"ar": "المنطقة البعيدة (7 إلى 12 كم)", "en": "Far (7 to 12 km)"}, "fee": 5000}
+  ],
+  "categories": [
+    {"id": "grill", "name": {"ar": "المشاوي", "en": "Grills"}, "items": [
+      {"id": "shish", "name": {"ar": "شيش طاووق", "en": "Shish tawook"}, "desc": {"ar": "صدر دجاج متبّل بالثوم والليمون، مع خبز وثومية.", "en": "Chicken breast in garlic and lemon, with bread and garlic sauce."}, "price": 9000,
+        "options": [{"id": "size", "name": {"ar": "الحجم", "en": "Size"}, "type": "one", "choices": [{"name": {"ar": "نفر", "en": "One person"}, "add": 0}, {"name": {"ar": "نفرين", "en": "Two people"}, "add": 8000}]},
+                    {"id": "side", "name": {"ar": "إضافات", "en": "Extras"}, "type": "many", "choices": [{"name": {"ar": "بطاطا", "en": "Fries"}, "add": 1500}, {"name": {"ar": "ثومية إضافية", "en": "Extra garlic sauce"}, "add": 500}]}]},
+      {"id": "kebab", "name": {"ar": "كباب لحم", "en": "Lamb kebab"}, "desc": {"ar": "لحم غنم مفروم على الفحم، مع بصل وسماق.", "en": "Minced lamb over charcoal, with onion and sumac."}, "price": 11000, "tags": ["spicy"],
+        "options": [{"id": "size", "name": {"ar": "الحجم", "en": "Size"}, "type": "one", "choices": [{"name": {"ar": "نفر", "en": "One person"}, "add": 0}, {"name": {"ar": "نفرين", "en": "Two people"}, "add": 10000}]}]},
+      {"id": "mix", "name": {"ar": "مشاوي مشكّلة", "en": "Mixed grill"}, "desc": {"ar": "طاووق وكباب وأوصال لأربعة أشخاص.", "en": "Tawook, kebab and lamb cubes for four."}, "price": 38000, "soldOut": true}
+    ]},
+    {"id": "sandw", "name": {"ar": "السندويش", "en": "Sandwiches"}, "items": [
+      {"id": "shawarma", "name": {"ar": "شاورما دجاج", "en": "Chicken shawarma"}, "desc": {"ar": "بخبز الصاج، مع ثومية ومخلل.", "en": "In saj bread, with garlic sauce and pickles."}, "price": 4000,
+        "options": [{"id": "bread", "name": {"ar": "الخبز", "en": "Bread"}, "type": "one", "choices": [{"name": {"ar": "صاج", "en": "Saj"}, "add": 0}, {"name": {"ar": "صمون", "en": "Samoon"}, "add": 0}]}]},
+      {"id": "falafel", "name": {"ar": "فلافل", "en": "Falafel"}, "desc": {"ar": "مع طحينة وخضار.", "en": "With tahini and vegetables."}, "price": 2500, "tags": ["veg"]}
+    ]},
+    {"id": "mezze", "name": {"ar": "المقبلات", "en": "Mezze"}, "items": [
+      {"id": "hummus", "name": {"ar": "حمّص", "en": "Hummus"}, "desc": {"ar": "بزيت الزيتون.", "en": "With olive oil."}, "price": 3000, "tags": ["veg"]},
+      {"id": "mutabbal", "name": {"ar": "متبّل", "en": "Mutabbal"}, "desc": {"ar": "باذنجان مشوي بالطحينة.", "en": "Roasted aubergine with tahini."}, "price": 3500, "tags": ["veg"]},
+      {"id": "kibbeh", "name": {"ar": "كبّة مقلية", "en": "Fried kibbeh"}, "desc": {"ar": "أربع قطع.", "en": "Four pieces."}, "price": 5000}
+    ]},
+    {"id": "drinks", "name": {"ar": "المشروبات", "en": "Drinks"}, "items": [
+      {"id": "pom", "name": {"ar": "عصير رمّان", "en": "Pomegranate juice"}, "desc": {"ar": "طازج.", "en": "Fresh."}, "price": 2000, "tags": ["veg"]},
+      {"id": "ayran", "name": {"ar": "لبن عيران", "en": "Ayran"}, "price": 1000, "tags": ["veg"]},
+      {"id": "water", "name": {"ar": "ماء", "en": "Water"}, "price": 500, "tags": ["veg"]}
+    ]}
+  ]
+}

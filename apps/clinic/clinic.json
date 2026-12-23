@@ -1,0 +1,19 @@
+{
+  "sample": true,
+  "name": {"ar": "عيادات النور", "en": "Al-Noor Clinics"},
+  "tagline": {"ar": "طب عام وأسنان وأطفال", "en": "Family medicine, dental and children"},
+  "mark": {"ar": "ن", "en": "N"},
+  "whatsapp": "9647841703018",
+  "timezone": "Asia/Baghdad",
+  "days": 14,
+  "closedDates": [],
+  "address": {"ar": "العنوان يُكتب هنا، مع أقرب نقطة دالّة", "en": "The address goes here, with the nearest landmark"},
+  "doctors": [
+    {"id": "d1", "name": {"ar": "د. سلمى", "en": "Dr. Salma"}, "spec": {"ar": "طب الأسرة", "en": "Family medicine"}, "slot": 20,
+      "week": {"6": [["16:00", "20:00"]], "0": [["16:00", "20:00"]], "1": [["16:00", "20:00"]], "3": [["16:00", "20:00"]]}},
+    {"id": "d2", "name": {"ar": "د. كريم", "en": "Dr. Karim"}, "spec": {"ar": "طب الأسنان", "en": "Dentistry"}, "slot": 30,
+      "week": {"6": [["10:00", "13:00"], ["17:00", "20:00"]], "1": [["10:00", "13:00"]], "2": [["17:00", "20:00"]], "4": [["10:00", "13:00"]]}},
+    {"id": "d3", "name": {"ar": "د. ليلى", "en": "Dr. Layla"}, "spec": {"ar": "طب الأطفال", "en": "Paediatrics"}, "slot": 15,
+      "week": {"0": [["09:00", "12:00"]], "2": [["09:00", "12:00"]], "4": [["16:00", "19:00"]]}}
+  ]
+}

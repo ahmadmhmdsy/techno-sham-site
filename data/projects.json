@@ -1,171 +1,964 @@
 {
-  "owner": "ahmadmhmdsy",
-  "note": "Edit this file to add, hide or reorder projects. Text is in Arabic (ar) and English (en). After editing, run: node scripts/build.mjs",
-  "projects": [
+ "owner": "ahmadmhmdsy",
+ "whatsapp": "9647841703018",
+ "note": "Edit this file to add, hide or reorder projects. Text is in Arabic (ar) and English (en). After editing, run: node scripts/build.mjs",
+ "projects": [
+  {
+   "id": "menu",
+   "group": "product",
+   "status": "template",
+   "platform": "web",
+   "icon": "../../assets/work/icons/menu.svg",
+   "name": {
+    "ar": "قائمة مطعم تستقبل الطلبات",
+    "en": "A restaurant menu that takes orders"
+   },
+   "line": {
+    "ar": "قائمة طعام على الإنترنت يطلب منها الزبون من هاتفه، فيصل الطلب كاملاً بأسعاره إلى واتساب المطعم.",
+    "en": "An online menu customers order from on their phones, and the whole order, with prices, lands in the restaurant's WhatsApp."
+   },
+   "points": [
     {
-      "id": "sirrak", "group": "app", "status": "released", "platform": "android", "star": 0,
-      "name": {"ar": "سِرّك", "en": "Sirrak"},
-      "line": {"ar": "مساعد ذكي بالعربية والإنجليزية يعمل على هاتفك دون إنترنت: محادثة، وإملاء، وأسئلة عن مستنداتك.", "en": "A private Arabic and English AI assistant that runs on your phone: chat, dictation and questions about your documents."},
-      "points": [
-        {"ar": "يعمل على الجهاز، دون حساب ودون سحابة.", "en": "Runs on the device, with no account and no cloud."},
-        {"ar": "إملاء صوتي، وأسئلة وأجوبة عن مستنداتك.", "en": "Dictation, and questions and answers about your documents."},
-        {"ar": "مدير نماذج تختار منه ما يناسب هاتفك.", "en": "A model manager to pick what fits your phone."},
-        {"ar": "دون تتبّع، ومفتوح المصدر بترخيص Apache-2.0.", "en": "No tracking, open source under Apache-2.0."}
-      ],
-      "requires": {"ar": "أندرويد 9 أو أحدث، معالج 64 بت (arm64)", "en": "Android 9 or newer, 64-bit (arm64)"},
-      "repo": "sirrak", "site": "https://ahmadmhmdsy.github.io/sirrak/",
-      "icon": "https://ahmadmhmdsy.github.io/sirrak/assets/icon-192.png",
-      "shots": {"ar": ["https://ahmadmhmdsy.github.io/sirrak/assets/screenshots/01-home-ar.png", "https://ahmadmhmdsy.github.io/sirrak/assets/screenshots/02-chat-answer-ar.png", "https://ahmadmhmdsy.github.io/sirrak/assets/screenshots/03-model-manager-ar.png", "https://ahmadmhmdsy.github.io/sirrak/assets/screenshots/07-dictation-ar.png"]},
-      "assets": [{"match": "\\.apk$", "avoid": "debug", "label": {"ar": "تنزيل لأندرويد", "en": "Download for Android"}}]
+     "ar": "أقسام وبحث، وخيارات لكل طبق مثل الحجم والإضافات.",
+     "en": "Sections, search, and options for each dish such as size and extras."
     },
     {
-      "id": "midad", "group": "app", "status": "early", "platform": "android", "star": 1,
-      "name": {"ar": "مداد ستوديو", "en": "Midad Studio"},
-      "line": {"ar": "استوديو إبداعي على هاتفك: تعديل الصور، والكولاج، وقوالب التصميم، وتحرير الفيديو، وإزالة الخلفية بالذكاء الاصطناعي على الجهاز.", "en": "A creative studio on your phone: photo editing, collages, design templates, video editing and on-device AI background removal."},
-      "points": [
-        {"ar": "دون حساب، ودون إعلانات، ودون علامة مائية.", "en": "No account, no ads, no watermark."},
-        {"ar": "إزالة الخلفية تتم على الهاتف نفسه.", "en": "Background removal runs on the phone itself."},
-        {"ar": "بالعربية والإنجليزية.", "en": "In Arabic and English."},
-        {"ar": "نسخة مبكرة، وليست على متجر Google Play بعد.", "en": "An early version, not on Google Play yet."}
-      ],
-      "requires": {"ar": "أندرويد 8 أو أحدث", "en": "Android 8 or newer"},
-      "repo": "midad-studio", "site": "https://ahmadmhmdsy.github.io/midad-studio/",
-      "icon": "https://ahmadmhmdsy.github.io/midad-studio/store/icon-512.png",
-      "shots": {"ar": ["https://ahmadmhmdsy.github.io/midad-studio/store/screenshots-v023/01-home.png", "https://ahmadmhmdsy.github.io/midad-studio/store/screenshots-v023/02-design-start.png", "https://ahmadmhmdsy.github.io/midad-studio/store/screenshots-v023/03-template-gallery.png", "https://ahmadmhmdsy.github.io/midad-studio/store/screenshots-v023/04-template-editor.png"]},
-      "assets": [{"match": "\\.apk$", "avoid": "debug", "label": {"ar": "تنزيل لأندرويد", "en": "Download for Android"}}]
+     "ar": "مناطق توصيل بأجورها، أو استلام من المطعم، وحدّ أدنى للطلب.",
+     "en": "Delivery areas with their fees, or pickup, and a minimum order."
     },
     {
-      "id": "sabeel", "group": "app", "status": "released", "platform": "android", "star": 2,
-      "name": {"ar": "سبيل", "en": "Sabeel"},
-      "line": {"ar": "عدّاد خطوات ومتتبّع للمشي والجري، يعمل دون إنترنت ودون إعلانات.", "en": "A step counter and walk and run tracker that works offline and has no ads."},
-      "points": [
-        {"ar": "لا يطلب إذن الإنترنت أصلاً.", "en": "It doesn't even ask for internet access."},
-        {"ar": "دون حسابات ودون تحليلات.", "en": "No accounts and no analytics."},
-        {"ar": "بالعربية والإنجليزية.", "en": "In Arabic and English."}
-      ],
-      "requires": {"ar": "أندرويد 8 أو أحدث", "en": "Android 8 or newer"},
-      "repo": "sabeel-steps", "site": "https://ahmadmhmdsy.github.io/sabeel-steps/",
-      "icon": "https://ahmadmhmdsy.github.io/sabeel-steps/assets/favicon-180.png",
-      "shots": {"ar": ["https://ahmadmhmdsy.github.io/sabeel-steps/assets/screenshots/home-ar.png", "https://ahmadmhmdsy.github.io/sabeel-steps/assets/screenshots/walk-en.png", "https://ahmadmhmdsy.github.io/sabeel-steps/assets/screenshots/insights-en.png"], "en": ["https://ahmadmhmdsy.github.io/sabeel-steps/assets/screenshots/home-en.png", "https://ahmadmhmdsy.github.io/sabeel-steps/assets/screenshots/walk-en.png", "https://ahmadmhmdsy.github.io/sabeel-steps/assets/screenshots/insights-en.png"]},
-      "assets": [{"match": "\\.apk$", "avoid": "debug", "label": {"ar": "تنزيل لأندرويد", "en": "Download for Android"}}]
+     "ar": "يعرض «مفتوح الآن» أو «مغلق» حسب ساعات عملك.",
+     "en": "Shows open or closed from your opening hours."
     },
     {
-      "id": "sigha", "group": "app", "status": "test", "platform": "android", "star": 3,
-      "name": {"ar": "صيغة", "en": "Sigha"},
-      "line": {"ar": "محوّل ملفات على هاتفك: 48 صيغة و32 محوّلاً، والتحويل كله على الجهاز.", "en": "A file converter on your phone: 48 formats and 32 converters, all converted on the device."},
-      "points": [
-        {"ar": "لا يُرفع أي ملف، ودون حساب أو إعلانات أو تحليلات.", "en": "Nothing is uploaded, with no account, ads or analytics."},
-        {"ar": "بالعربية والإنجليزية، من اليمين إلى اليسار.", "en": "In Arabic and English, right to left."},
-        {"ar": "مفتوح المصدر بترخيص Apache-2.0.", "en": "Open source under Apache-2.0."}
-      ],
-      "requires": {"ar": "أندرويد 8 أو أحدث (صور HEIC تحتاج أندرويد 9، وAVIF تحتاج أندرويد 12)", "en": "Android 8 or newer (HEIC needs Android 9, AVIF needs Android 12)"},
-      "repo": "sigha", "site": "https://ahmadmhmdsy.github.io/sigha/",
-      "icon": "https://ahmadmhmdsy.github.io/sigha/assets/apple-touch-icon.png",
-      "shots": {"ar": ["https://ahmadmhmdsy.github.io/sigha/assets/shots/sigha-home-arabic.png", "https://ahmadmhmdsy.github.io/sigha/assets/shots/sigha-choose-target-arabic.png", "https://ahmadmhmdsy.github.io/sigha/assets/shots/sigha-conversion-done-arabic.png"], "en": ["https://ahmadmhmdsy.github.io/sigha/assets/shots/sigha-home-english.png", "https://ahmadmhmdsy.github.io/sigha/assets/shots/sigha-choose-target-arabic.png", "https://ahmadmhmdsy.github.io/sigha/assets/shots/sigha-conversion-done-arabic.png"]},
-      "assets": [{"match": "arm64.*\\.apk$|\\.apk$", "prefer": "arm64", "label": {"ar": "تنزيل لأندرويد", "en": "Download for Android"}}]
+     "ar": "صفحة على الإنترنت، فلا يُنزّل الزبون أي تطبيق.",
+     "en": "It is a web page, so customers install nothing."
     },
     {
-      "id": "sada", "group": "app", "status": "released", "platform": "windows", "star": 4,
-      "name": {"ar": "صدى", "en": "Sada"},
-      "line": {"ar": "تحويل الكلام العربي إلى نص على ويندوز، دون إنترنت.", "en": "Arabic speech to text on Windows, fully offline."},
-      "points": [
-        {"ar": "يعمل بمحرّك Whisper على حاسوبك.", "en": "Runs the Whisper engine on your computer."},
-        {"ar": "واجهة عربية من اليمين إلى اليسار، وتصدير إلى PDF عربي.", "en": "Right-to-left Arabic interface and Arabic PDF export."},
-        {"ar": "دون تتبّع، ومفتوح المصدر بترخيص MIT.", "en": "No tracking, open source under MIT."}
-      ],
-      "requires": {"ar": "ويندوز 10 أو 11 (64 بت)", "en": "Windows 10 or 11 (64-bit)"},
-      "repo": "sada", "site": "https://ahmadmhmdsy.github.io/sada/",
-      "icon": "https://ahmadmhmdsy.github.io/sada/assets/icon-512.png",
-      "shots": {"ar": ["https://ahmadmhmdsy.github.io/sada/assets/sada-main.png"]},
-      "assets": [
-        {"match": "x64-setup\\.exe$", "avoid": "offline", "label": {"ar": "تنزيل لويندوز", "en": "Download for Windows"}},
-        {"match": "\\.msi$", "label": {"ar": "مثبّت MSI", "en": "MSI installer"}}
-      ]
+     "ar": "الدفع عند الاستلام، فلا حسابات ولا دفع على الإنترنت.",
+     "en": "Cash on delivery, so no accounts and no online payment."
     },
     {
-      "id": "bookera", "group": "progress", "status": "progress", "platform": "android",
-      "name": {"ar": "BookEra", "en": "BookEra"},
-      "line": {"ar": "قارئ كتب ومستندات بالعربية والإنجليزية، مجاني ودون إعلانات، ويعمل دون إنترنت.", "en": "A free, ad-free book and document reader in Arabic and English that works offline."},
-      "points": [
-        {"ar": "يفتح TXT وFB2 وDOCX وEPUB البسيط وPDF وCBZ، وصيغ أخرى قادمة.", "en": "Opens TXT, FB2, DOCX, simple EPUB, PDF and CBZ, with more formats coming."},
-        {"ar": "لا يتصل بالإنترنت، وتبقى كتبك في مجلداتها.", "en": "Makes no network calls, and your books stay in their own folders."},
-        {"ar": "مفتوح المصدر بترخيص GPLv3.", "en": "Open source under GPLv3."}
-      ],
-      "requires": {"ar": "أندرويد", "en": "Android"},
-      "repo": "BookEra",
-      "assets": [{"match": "\\.apk$", "avoid": "debug", "label": {"ar": "تنزيل لأندرويد", "en": "Download for Android"}}]
-    },
-    {
-      "id": "rafiq", "group": "progress", "status": "progress", "platform": "android",
-      "name": {"ar": "رفيق", "en": "Rafiq"},
-      "line": {"ar": "شغّل وكلاء البرمجة على حاسوبك من هاتفك، ووافق على كل خطوة من الهاتف.", "en": "Start coding agents on your PC from your phone, and approve each step from the phone."},
-      "points": [
-        {"ar": "خادم صغير على حاسوب ويندوز، وتطبيق على أندرويد.", "en": "A small server on your Windows PC and an Android app."},
-        {"ar": "كل مهمة في نسخة عمل git خاصة بها.", "en": "Each task gets its own git worktree."},
-        {"ar": "نسخة تجريبية 0.9، جُرّبت على المحاكي فقط حتى الآن.", "en": "A 0.9 preview, tested only on emulators so far."}
-      ],
-      "requires": {"ar": "ويندوز 10 أو 11، وأندرويد 10 أو أحدث، وTailscale", "en": "Windows 10 or 11, Android 10 or newer, and Tailscale"},
-      "repo": "Rafiq",
-      "shots": {"ar": ["https://raw.githubusercontent.com/ahmadmhmdsy/Rafiq/main/docs/images/tasks.png", "https://raw.githubusercontent.com/ahmadmhmdsy/Rafiq/main/docs/images/approval-alert.png"]},
-      "assets": [{"match": "\\.apk$", "avoid": "debug", "label": {"ar": "تنزيل لأندرويد", "en": "Download for Android"}}]
-    },
-    {
-      "id": "tashkeel", "group": "model", "status": "demo", "platform": "model",
-      "name": {"ar": "تشكيل نانو", "en": "Tashkeel Nano"},
-      "line": {"ar": "يضيف التشكيل إلى النص العربي بنموذج صغير جداً (1.08 مليون معامل) يعمل داخل متصفحك.", "en": "Adds diacritics (tashkeel) to Arabic text with a tiny model (1.08M parameters) that runs in your browser."},
-      "points": [
-        {"ar": "جرّبه هنا: قارن، وشكّل نصاً طويلاً، وقيّم النتيجة.", "en": "Try it here: compare, diacritize long text and score the result."},
-        {"ar": "الأوزان متاحة بصيغتي PyTorch وONNX.", "en": "Weights available in PyTorch and ONNX."}
-      ],
-      "requires": {"ar": "متصفح حديث", "en": "A modern browser"},
-      "repo": "tashkeel-nano", "hf": "https://huggingface.co/ahmadsy/tashkeel-nano-1p1m",
-      "demo": "https://ahmadsy-tashkeel-compare.static.hf.space"
-    },
-    {
-      "id": "ocr", "group": "model", "status": "demo", "platform": "model",
-      "name": {"ar": "قارئ النص العربي نانو", "en": "Arabic OCR Nano"},
-      "line": {"ar": "يقرأ صفحات عربية مطبوعة من الصور بنموذج من 1.85 مليون معامل، ويعمل على المعالج دون بطاقة رسوميات.", "en": "Reads printed Arabic pages from images with a 1.85M-parameter model that runs on a plain CPU."},
-      "points": [
-        {"ar": "ارفع صورة صفحة، أو جرّب أحد المثالين.", "en": "Upload a page image, or try one of the two examples."},
-        {"ar": "الزيارة الأولى تنزّل نحو 30 ميغابايت.", "en": "The first visit downloads about 30 MB."}
-      ],
-      "requires": {"ar": "متصفح حديث", "en": "A modern browser"},
-      "repo": "arabic-ocr-nano", "hf": "https://huggingface.co/ahmadsy/arabic-ocr-nano",
-      "demo": "https://ahmadsy-arabic-ocr-nano-demo.static.hf.space"
-    },
-    {
-      "id": "charchat", "group": "model", "status": "demo", "platform": "model",
-      "name": {"ar": "دردشة عربية صغيرة", "en": "Arabic Char Chat 28M"},
-      "line": {"ar": "نموذج دردشة عربي صغير (28 مليون معامل) يعمل كاملاً داخل متصفحك.", "en": "A small Arabic chat model (28M parameters) that runs entirely in your browser."},
-      "points": [
-        {"ar": "للأحاديث القصيرة، مع اقتراحات للبدء.", "en": "For small talk, with suggested prompts to start."},
-        {"ar": "الزيارة الأولى تنزّل نحو 30 ميغابايت.", "en": "The first visit downloads about 30 MB."}
-      ],
-      "requires": {"ar": "متصفح حديث", "en": "A modern browser"},
-      "hf": "https://huggingface.co/ahmadsy/arabic-char-chat-28m",
-      "demo": "https://ahmadsy-arabic-char-chat-28m-demo.static.hf.space"
-    },
-    {
-      "id": "translator", "group": "model", "status": "demo", "platform": "model",
-      "name": {"ar": "مترجم من الإنجليزية إلى العربية", "en": "English to Arabic translator"},
-      "line": {"ar": "مترجم مضغوط بحجم 84 ميغابايت. الترجمات في هذا العرض محسوبة مسبقاً.", "en": "A compressed 84 MB translator. The translations in this demo are precomputed."},
-      "points": [
-        {"ar": "يعرض جدول مقارنة، وطريقة تشغيله على جهازك.", "en": "Shows a benchmark table and how to run it yourself."}
-      ],
-      "requires": {"ar": "متصفح حديث", "en": "A modern browser"},
-      "hf": "https://huggingface.co/ahmadsy/en-ar-distil-opus-mt",
-      "demo": "https://ahmadsy-en-ar-translator.static.hf.space"
+     "ar": "بالعربية والإنجليزية.",
+     "en": "In Arabic and English."
     }
-  ],
-  "lab": [
-    {"name": "smolagents-ts", "repo": "smolagents-ts", "demo": "https://ahmadmhmdsy.github.io/smolagents-ts/example/index.html", "line": {"ar": "نقل مستقل وغير رسمي لمكتبة smolagents إلى TypeScript، مع عرض يعمل في المتصفح.", "en": "An independent, unofficial TypeScript port of smolagents, with a demo that runs in the browser."}},
-    {"name": "Vibe", "repo": "vibe", "line": {"ar": "بيئة برمجة محلية: صف تطبيقاً، فيبنيه وكيل ويشغّله ويصلحه أمامك.", "en": "A local vibe-coding IDE: describe an app, and an agent builds, runs and fixes it in a live preview."}},
-    {"name": "Kuttab · كُتّاب", "repo": "kuttab", "line": {"ar": "معلّم ذكي خاص يعمل محلياً مع أي نموذج، دون حساب أو خادم.", "en": "A private, local-first AI tutor that works with any model, with no account or server."}},
-    {"name": "Shura · شورى", "repo": "shura", "line": {"ar": "محادثة عربية ترسل السؤال إلى عدة مزوّدين للذكاء الاصطناعي معاً وتعرض الأجوبة جنباً إلى جنب.", "en": "An Arabic chat that sends one prompt to several AI providers and shows the answers side by side."}},
-    {"name": "GoldCast", "repo": "goldcast", "line": {"ar": "توقّع أسعار الذهب بأمانة: نماذج تُقارن بخطوط أساس بسيطة، مع لوحة عرض.", "en": "Honest gold-price forecasting: models compared against simple baselines, with a dashboard."}},
-    {"name": "nano-sllms", "repo": "nano-sllms", "line": {"ar": "نماذج لغوية صغيرة تُدرَّب على بطاقة رسوميات منزلية.", "en": "Small language models trained on a consumer GPU."}},
-    {"name": "agent-context-template", "repo": "agent-context-template", "line": {"ar": "حزمة سياق جاهزة لوكلاء البرمجة، مع فاحص ينبّهك حين تتقادم المستندات.", "en": "A drop-in context pack for coding agents, with a validator that fails when the documents go stale."}},
-    {"name": "agent_memory_study", "repo": "agent_memory_study", "line": {"ar": "دراسات مسجّلة مسبقاً عن طريقة تذكّر وكلاء البرمجة للمشروع بين الجلسات.", "en": "Pre-registered studies of how coding agents should remember a project across sessions."}},
-    {"name": "auto-compact", "repo": "auto-compact", "line": {"ar": "إضافة لـ Claude Code تحفظ السياق وتسترجعه عند ضغط المحادثة.", "en": "A Claude Code plugin that archives and recalls context around compaction."}}
-  ]
+   ],
+   "how": [
+    {
+     "ar": "يفتح الزبون الرابط، أو يمسح رمز QR على الطاولة أو في إعلانك.",
+     "en": "The customer opens the link, or scans a QR code on the table or in your ad."
+    },
+    {
+     "ar": "يختار الأطباق والخيارات، ويرى المجموع وأجرة التوصيل.",
+     "en": "They pick dishes and options, and see the total and the delivery fee."
+    },
+    {
+     "ar": "يكتب اسمه ورقمه والمنطقة وأقرب نقطة دالّة، ثم يضغط إرسال.",
+     "en": "They enter their name, number, area and nearest landmark, then press send."
+    },
+    {
+     "ar": "يصل الطلب مرتّباً إلى واتساب المطعم، فيتصل المطعم ليؤكده.",
+     "en": "The order arrives neatly in the restaurant's WhatsApp, and the restaurant calls to confirm."
+    }
+   ],
+   "tailor": [
+    {
+     "ar": "أطباقك وأسعارك وصورك.",
+     "en": "Your dishes, prices and photos."
+    },
+    {
+     "ar": "ألوان مطعمك وشعاره.",
+     "en": "Your restaurant's colors and logo."
+    },
+    {
+     "ar": "مناطق التوصيل وأجورها، وساعات العمل وأيام العطل.",
+     "en": "Delivery areas and fees, opening hours and days off."
+    },
+    {
+     "ar": "رقم واتساب المطعم الذي تصله الطلبات.",
+     "en": "The WhatsApp number that receives the orders."
+    },
+    {
+     "ar": "رمز QR للطاولات والإعلانات.",
+     "en": "A QR code for tables and ads."
+    },
+    {
+     "ar": "الأسعار كلها في ملف واحد، فتغييرها سهل، أو نغيّرها لك.",
+     "en": "All prices sit in one file, so changing them is easy, or we change them for you."
+    }
+   ],
+   "requires": {
+    "ar": "أي هاتف أو حاسوب فيه متصفح، وواتساب عند الزبون والمطعم.",
+    "en": "Any phone or computer with a browser, and WhatsApp for the customer and the restaurant."
+   },
+   "demo": "../../apps/menu/",
+   "demoPhone": true,
+   "demoNote": {
+    "ar": "مطعم وهمي للعرض. جرّب الطلب كاملاً: الطلب التجريبي يصلنا نحن على واتساب، لا مطعماً.",
+    "en": "A made-up restaurant for show. Try a full order: the sample order reaches us on WhatsApp, not a restaurant."
+   },
+   "askLine": {
+    "ar": "تريد قائمة مثلها لمطعمك؟",
+    "en": "Want a menu like this for your restaurant?"
+   },
+   "askBtn": {
+    "ar": "أريد قائمة لمطعمي",
+    "en": "I want a menu for my restaurant"
+   },
+   "askMsg": {
+    "ar": "مرحباً، أريد قائمة طعام تستقبل الطلبات لمطعمي.",
+    "en": "Hello, I want an online menu that takes orders for my restaurant."
+   }
+  },
+  {
+   "id": "clinic",
+   "group": "product",
+   "status": "template",
+   "platform": "web",
+   "icon": "../../assets/work/icons/clinic.svg",
+   "name": {
+    "ar": "حجز موعد في العيادة",
+    "en": "Clinic booking"
+   },
+   "line": {
+    "ar": "صفحة يطلب منها المريض موعداً مع الطبيب في وقت متاح من جدوله، وتؤكد العيادة الموعد على واتساب.",
+    "en": "A page where patients request a visit at an open time in the doctor's schedule, and the clinic confirms on WhatsApp."
+   },
+   "points": [
+    {
+     "ar": "أطباء واختصاصات، وأيام وأوقات من جدول كل طبيب ومدة موعده.",
+     "en": "Doctors and specialties, with days and times from each doctor's schedule and visit length."
+    },
+    {
+     "ar": "أقرب موعد متاح يظهر بجانب كل طبيب.",
+     "en": "The next open time shows beside each doctor."
+    },
+    {
+     "ar": "لا يطلب سبب الزيارة ولا أي معلومة صحية: الاسم والهاتف فقط.",
+     "en": "It asks no reason for the visit and no health details: only a name and a phone number."
+    },
+    {
+     "ar": "التأكيد بيد العيادة: الطلب يصل إلى واتساب، والعيادة ترد بالموعد.",
+     "en": "The clinic stays in charge: the request lands in WhatsApp, and the clinic replies with the time."
+    },
+    {
+     "ar": "بالعربية والإنجليزية، والتواريخ بأسماء الأشهر المستعملة في العراق.",
+     "en": "In Arabic and English, with month names as used in Iraq."
+    }
+   ],
+   "how": [
+    {
+     "ar": "يختار المريض الطبيب أو الاختصاص.",
+     "en": "The patient picks a doctor or a specialty."
+    },
+    {
+     "ar": "يختار اليوم والوقت من الأوقات المتاحة.",
+     "en": "They pick a day and a time from the open times."
+    },
+    {
+     "ar": "يكتب الاسم ورقم الهاتف، ويحدد إن كانت أول زيارة أو مراجعة، ثم يرسل.",
+     "en": "They enter a name and phone number, say whether it is a first visit or a follow-up, and send."
+    },
+    {
+     "ar": "ترد العيادة على واتساب لتؤكد الوقت أو تقترح غيره.",
+     "en": "The clinic replies on WhatsApp to confirm the time or offer another."
+    }
+   ],
+   "tailor": [
+    {
+     "ar": "أطباؤك واختصاصاتهم، وأيام كل طبيب وساعاته ومدة الموعد.",
+     "en": "Your doctors and specialties, each doctor's days, hours and visit length."
+    },
+    {
+     "ar": "أيام العطل والإغلاق.",
+     "en": "Holidays and closed days."
+    },
+    {
+     "ar": "اسم العيادة وألوانها وعنوانها.",
+     "en": "The clinic's name, colors and address."
+    },
+    {
+     "ar": "رقم واتساب الاستقبال.",
+     "en": "The reception's WhatsApp number."
+    },
+    {
+     "ar": "وحين تحتاج، نضيف لوحة للاستقبال تخفي الأوقات المحجوزة.",
+     "en": "And when you need it, we add a reception dashboard that hides booked times."
+    }
+   ],
+   "requires": {
+    "ar": "أي هاتف أو حاسوب فيه متصفح، وواتساب عند المريض والعيادة.",
+    "en": "Any phone or computer with a browser, and WhatsApp for the patient and the clinic."
+   },
+   "demo": "../../apps/clinic/",
+   "demoPhone": true,
+   "demoNote": {
+    "ar": "عيادة وهمية للعرض. جرّب الطلب كاملاً: الطلب التجريبي يصلنا نحن على واتساب، لا عيادة.",
+    "en": "A made-up clinic for show. Try a full request: the sample request reaches us on WhatsApp, not a clinic."
+   },
+   "askLine": {
+    "ar": "تريد صفحة حجز مثلها لعيادتك؟",
+    "en": "Want a booking page like this for your clinic?"
+   },
+   "askBtn": {
+    "ar": "أريد صفحة حجز لعيادتي",
+    "en": "I want booking for my clinic"
+   },
+   "askMsg": {
+    "ar": "مرحباً، أريد صفحة حجز مواعيد لعيادتي.",
+    "en": "Hello, I want an appointment booking page for my clinic."
+   }
+  },
+  {
+   "id": "shop",
+   "group": "product",
+   "status": "progress",
+   "platform": "android",
+   "icon": "../../assets/work/icons/shop.svg",
+   "name": {
+    "ar": "تطبيق متجر",
+    "en": "Shop app"
+   },
+   "line": {
+    "ar": "قالب تطبيق أندرويد لمتجر في العراق: يطلب الزبون دون حساب ويدفع عند الاستلام، ويؤكد فريقك الطلب باتصال أو واتساب.",
+    "en": "An Android app template for a store in Iraq: customers order without an account and pay on delivery, and your team confirms by call or WhatsApp."
+   },
+   "points": [
+    {
+     "ar": "بالعربية والكردية (السورانية) والإنجليزية، والعربية أولاً لا ترجمة.",
+     "en": "In Arabic, Kurdish (Sorani) and English, Arabic first rather than translated."
+    },
+    {
+     "ar": "الطلب في شاشة واحدة دون حساب: الاسم والهاتف والعنوان بأقرب نقطة دالّة.",
+     "en": "Checkout on one screen with no account: name, phone, and an address by nearest landmark."
+    },
+    {
+     "ar": "الزبون يرى السعر كاملاً وأجرة التوصيل وعبارة «الدفع عند الاستلام» قبل أن يطلب.",
+     "en": "Customers see the full price, the delivery fee and the words cash on delivery before ordering."
+    },
+    {
+     "ar": "أجور توصيل لكل محافظة، وأسعار حسب الكمية، وحدّ أدنى للكمية.",
+     "en": "Delivery fees per governorate, quantity pricing and minimum quantities."
+    },
+    {
+     "ar": "لوحة تحكم على الويب للمنتجات والمخزون والأسعار والطلبات.",
+     "en": "A web dashboard for products, stock, prices and orders."
+    },
+    {
+     "ar": "صور خفيفة، ويعمل على الشبكات البطيئة والهواتف المتوسطة.",
+     "en": "Light images, built for slow networks and mid-range phones."
+    },
+    {
+     "ar": "كل متجر بعلامته وألوانه وتطبيقه الخاص على Google Play.",
+     "en": "Each store gets its own brand, colors and app on Google Play."
+    }
+   ],
+   "how": [
+    {
+     "ar": "يتصفح الزبون الأقسام ويبحث بالعربية.",
+     "en": "The customer browses sections and searches in Arabic."
+    },
+    {
+     "ar": "يطلب دون حساب، ويختار الدفع عند الاستلام.",
+     "en": "They order without an account, paying on delivery."
+    },
+    {
+     "ar": "يتصل فريقك أو يراسله على واتساب ليؤكد الطلب.",
+     "en": "Your team calls or messages on WhatsApp to confirm."
+    },
+    {
+     "ar": "يتابع الزبون حالة طلبه حتى يصله المندوب.",
+     "en": "The customer follows the order status until the courier arrives."
+    }
+   ],
+   "requires": {
+    "ar": "أندرويد 8 أو أحدث",
+    "en": "Android 8 or newer"
+   },
+   "shots": {
+    "ar": [
+     "../../assets/work/shop/look-1.jpg",
+     "../../assets/work/shop/look-2.jpg",
+     "../../assets/work/shop/look-3.jpg",
+     "../../assets/work/shop/look-4.jpg"
+    ]
+   },
+   "shotNames": [
+    {
+     "ar": "الشكل 1: شناشيل",
+     "en": "Look 1: Shanasheel"
+    },
+    {
+     "ar": "الشكل 2: مطبخ المينا",
+     "en": "Look 2: Enamel kitchen"
+    },
+    {
+     "ar": "الشكل 3: صفحة اكتشف",
+     "en": "Look 3: Discover feed"
+    },
+    {
+     "ar": "الشكل 4: الأقسام المعتادة",
+     "en": "Look 4: Category standard"
+    }
+   ],
+   "shotsTitle": {
+    "ar": "أربعة أشكال للمتجر نفسه",
+    "en": "Four looks for the same store"
+   },
+   "shotsNote": {
+    "ar": "رسوم من مرحلة التصميم لمتجر تجريبي اسمه «بيتنا»، وليست لقطات من التطبيق النهائي. يختار كل متجر شكله وألوانه.",
+    "en": "Design-stage drawings for a sample store called Baytna, not screenshots of the finished app. Each store picks its own look and colors."
+   },
+   "askLine": {
+    "ar": "تريد تطبيق متجر لعملك؟ نخبرك بما يجهز أولاً.",
+    "en": "Want a shop app for your business? We'll tell you what is ready first."
+   },
+   "askBtn": {
+    "ar": "أريد تطبيق متجر",
+    "en": "I want a shop app"
+   },
+   "askMsg": {
+    "ar": "مرحباً، أريد تطبيق متجر لعملي.",
+    "en": "Hello, I want a shop app for my business."
+   }
+  },
+  {
+   "id": "design",
+   "group": "product",
+   "status": "soon",
+   "platform": "web",
+   "icon": "../../assets/work/icons/design.svg",
+   "name": {
+    "ar": "صمّم موقعك قبل أن نبنيه",
+    "en": "Design your site before we build it"
+   },
+   "line": {
+    "ar": "أداة نعمل عليها: تصف عملك بكلماتك، فترى تصاميم مقترحة لموقعك بالعربية، ثم نبني التصميم الذي تختاره ونستضيفه لك.",
+    "en": "A tool we are building: describe your business in your own words, see suggested designs for your site in Arabic, then we build and host the one you pick."
+   },
+   "points": [
+    {
+     "ar": "تكتب بالعربية أو الإنجليزية، أو ترفع صورة أو رسماً بيدك.",
+     "en": "Write in Arabic or English, or upload a photo or a hand sketch."
+    },
+    {
+     "ar": "تصاميم تُقرأ من اليمين إلى اليسار من البداية، بخطوط عربية.",
+     "en": "Designs that read right to left from the start, with Arabic type."
+    },
+    {
+     "ar": "ترى الصفحة على الهاتف والحاسوب قبل أن نبدأ البناء.",
+     "en": "You see the page on phone and computer before we start building."
+    },
+    {
+     "ar": "التصميم لا يبقى صورة: نبنيه موقعاً يعمل، ونستضيفه، ونتابعه معك.",
+     "en": "The design doesn't stay a picture: we build it as a working site, host it and look after it with you."
+    }
+   ],
+   "how": [
+    {
+     "ar": "صف عملك وما تريد أن يجده زبونك.",
+     "en": "Describe your business and what your customers should find."
+    },
+    {
+     "ar": "اختر من التصاميم المقترحة وعدّل ما تريد.",
+     "en": "Pick from the suggested designs and change what you like."
+    },
+    {
+     "ar": "أرسل التصميم إلينا.",
+     "en": "Send the design to us."
+    },
+    {
+     "ar": "نبنيه ونطلقه على الإنترنت.",
+     "en": "We build it and put it online."
+    }
+   ],
+   "askLine": {
+    "ar": "الأداة غير متاحة بعد. نخبرك حين تجهز، أو نصمّم موقعك معك الآن.",
+    "en": "The tool isn't available yet. We can tell you when it's ready, or design your site with you now."
+   },
+   "askBtn": {
+    "ar": "أخبرني حين تجهز",
+    "en": "Tell me when it's ready"
+   },
+   "askMsg": {
+    "ar": "مرحباً، أخبروني حين تجهز أداة تصميم المواقع.",
+    "en": "Hello, please tell me when the website design tool is ready."
+   }
+  },
+  {
+   "id": "sirrak",
+   "group": "app",
+   "status": "released",
+   "platform": "android",
+   "star": 0,
+   "name": {
+    "ar": "سِرّك",
+    "en": "Sirrak"
+   },
+   "line": {
+    "ar": "مساعد ذكي بالعربية والإنجليزية يعمل على هاتفك دون إنترنت: محادثة، وإملاء، وأسئلة عن مستنداتك.",
+    "en": "A private Arabic and English AI assistant that runs on your phone: chat, dictation and questions about your documents."
+   },
+   "points": [
+    {
+     "ar": "يعمل على الجهاز، دون حساب ودون سحابة.",
+     "en": "Runs on the device, with no account and no cloud."
+    },
+    {
+     "ar": "إملاء صوتي، وأسئلة وأجوبة عن مستنداتك.",
+     "en": "Dictation, and questions and answers about your documents."
+    },
+    {
+     "ar": "مدير نماذج تختار منه ما يناسب هاتفك.",
+     "en": "A model manager to pick what fits your phone."
+    },
+    {
+     "ar": "دون تتبّع، ومفتوح المصدر بترخيص Apache-2.0.",
+     "en": "No tracking, open source under Apache-2.0."
+    }
+   ],
+   "requires": {
+    "ar": "أندرويد 9 أو أحدث، معالج 64 بت (arm64)",
+    "en": "Android 9 or newer, 64-bit (arm64)"
+   },
+   "repo": "sirrak",
+   "site": "https://ahmadmhmdsy.github.io/sirrak/",
+   "icon": "https://ahmadmhmdsy.github.io/sirrak/assets/icon-192.png",
+   "shots": {
+    "ar": [
+     "https://ahmadmhmdsy.github.io/sirrak/assets/screenshots/01-home-ar.png",
+     "https://ahmadmhmdsy.github.io/sirrak/assets/screenshots/02-chat-answer-ar.png",
+     "https://ahmadmhmdsy.github.io/sirrak/assets/screenshots/03-model-manager-ar.png",
+     "https://ahmadmhmdsy.github.io/sirrak/assets/screenshots/07-dictation-ar.png"
+    ]
+   },
+   "assets": [
+    {
+     "match": "\\.apk$",
+     "avoid": "debug",
+     "label": {
+      "ar": "تنزيل لأندرويد",
+      "en": "Download for Android"
+     }
+    }
+   ]
+  },
+  {
+   "id": "midad",
+   "group": "app",
+   "status": "early",
+   "platform": "android",
+   "star": 1,
+   "name": {
+    "ar": "مداد ستوديو",
+    "en": "Midad Studio"
+   },
+   "line": {
+    "ar": "استوديو إبداعي على هاتفك: تعديل الصور، والكولاج، وقوالب التصميم، وتحرير الفيديو، وإزالة الخلفية بالذكاء الاصطناعي على الجهاز.",
+    "en": "A creative studio on your phone: photo editing, collages, design templates, video editing and on-device AI background removal."
+   },
+   "points": [
+    {
+     "ar": "دون حساب، ودون إعلانات، ودون علامة مائية.",
+     "en": "No account, no ads, no watermark."
+    },
+    {
+     "ar": "إزالة الخلفية تتم على الهاتف نفسه.",
+     "en": "Background removal runs on the phone itself."
+    },
+    {
+     "ar": "بالعربية والإنجليزية.",
+     "en": "In Arabic and English."
+    },
+    {
+     "ar": "نسخة مبكرة، وليست على متجر Google Play بعد.",
+     "en": "An early version, not on Google Play yet."
+    }
+   ],
+   "requires": {
+    "ar": "أندرويد 8 أو أحدث",
+    "en": "Android 8 or newer"
+   },
+   "repo": "midad-studio",
+   "site": "https://ahmadmhmdsy.github.io/midad-studio/",
+   "icon": "https://ahmadmhmdsy.github.io/midad-studio/store/icon-512.png",
+   "shots": {
+    "ar": [
+     "https://ahmadmhmdsy.github.io/midad-studio/store/screenshots-v023/01-home.png",
+     "https://ahmadmhmdsy.github.io/midad-studio/store/screenshots-v023/02-design-start.png",
+     "https://ahmadmhmdsy.github.io/midad-studio/store/screenshots-v023/03-template-gallery.png",
+     "https://ahmadmhmdsy.github.io/midad-studio/store/screenshots-v023/04-template-editor.png"
+    ]
+   },
+   "assets": [
+    {
+     "match": "\\.apk$",
+     "avoid": "debug",
+     "label": {
+      "ar": "تنزيل لأندرويد",
+      "en": "Download for Android"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sabeel",
+   "group": "app",
+   "status": "released",
+   "platform": "android",
+   "star": 2,
+   "name": {
+    "ar": "سبيل",
+    "en": "Sabeel"
+   },
+   "line": {
+    "ar": "عدّاد خطوات ومتتبّع للمشي والجري، يعمل دون إنترنت ودون إعلانات.",
+    "en": "A step counter and walk and run tracker that works offline and has no ads."
+   },
+   "points": [
+    {
+     "ar": "لا يطلب إذن الإنترنت أصلاً.",
+     "en": "It doesn't even ask for internet access."
+    },
+    {
+     "ar": "دون حسابات ودون تحليلات.",
+     "en": "No accounts and no analytics."
+    },
+    {
+     "ar": "بالعربية والإنجليزية.",
+     "en": "In Arabic and English."
+    }
+   ],
+   "requires": {
+    "ar": "أندرويد 8 أو أحدث",
+    "en": "Android 8 or newer"
+   },
+   "repo": "sabeel-steps",
+   "site": "https://ahmadmhmdsy.github.io/sabeel-steps/",
+   "icon": "https://ahmadmhmdsy.github.io/sabeel-steps/assets/favicon-180.png",
+   "shots": {
+    "ar": [
+     "https://ahmadmhmdsy.github.io/sabeel-steps/assets/screenshots/home-ar.png",
+     "https://ahmadmhmdsy.github.io/sabeel-steps/assets/screenshots/walk-en.png",
+     "https://ahmadmhmdsy.github.io/sabeel-steps/assets/screenshots/insights-en.png"
+    ],
+    "en": [
+     "https://ahmadmhmdsy.github.io/sabeel-steps/assets/screenshots/home-en.png",
+     "https://ahmadmhmdsy.github.io/sabeel-steps/assets/screenshots/walk-en.png",
+     "https://ahmadmhmdsy.github.io/sabeel-steps/assets/screenshots/insights-en.png"
+    ]
+   },
+   "assets": [
+    {
+     "match": "\\.apk$",
+     "avoid": "debug",
+     "label": {
+      "ar": "تنزيل لأندرويد",
+      "en": "Download for Android"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sigha",
+   "group": "app",
+   "status": "test",
+   "platform": "android",
+   "star": 3,
+   "name": {
+    "ar": "صيغة",
+    "en": "Sigha"
+   },
+   "line": {
+    "ar": "محوّل ملفات على هاتفك: 48 صيغة و32 محوّلاً، والتحويل كله على الجهاز.",
+    "en": "A file converter on your phone: 48 formats and 32 converters, all converted on the device."
+   },
+   "points": [
+    {
+     "ar": "لا يُرفع أي ملف، ودون حساب أو إعلانات أو تحليلات.",
+     "en": "Nothing is uploaded, with no account, ads or analytics."
+    },
+    {
+     "ar": "بالعربية والإنجليزية، من اليمين إلى اليسار.",
+     "en": "In Arabic and English, right to left."
+    },
+    {
+     "ar": "مفتوح المصدر بترخيص Apache-2.0.",
+     "en": "Open source under Apache-2.0."
+    }
+   ],
+   "requires": {
+    "ar": "أندرويد 8 أو أحدث (صور HEIC تحتاج أندرويد 9، وAVIF تحتاج أندرويد 12)",
+    "en": "Android 8 or newer (HEIC needs Android 9, AVIF needs Android 12)"
+   },
+   "repo": "sigha",
+   "site": "https://ahmadmhmdsy.github.io/sigha/",
+   "icon": "https://ahmadmhmdsy.github.io/sigha/assets/apple-touch-icon.png",
+   "shots": {
+    "ar": [
+     "https://ahmadmhmdsy.github.io/sigha/assets/shots/sigha-home-arabic.png",
+     "https://ahmadmhmdsy.github.io/sigha/assets/shots/sigha-choose-target-arabic.png",
+     "https://ahmadmhmdsy.github.io/sigha/assets/shots/sigha-conversion-done-arabic.png"
+    ],
+    "en": [
+     "https://ahmadmhmdsy.github.io/sigha/assets/shots/sigha-home-english.png",
+     "https://ahmadmhmdsy.github.io/sigha/assets/shots/sigha-choose-target-arabic.png",
+     "https://ahmadmhmdsy.github.io/sigha/assets/shots/sigha-conversion-done-arabic.png"
+    ]
+   },
+   "assets": [
+    {
+     "match": "arm64.*\\.apk$|\\.apk$",
+     "prefer": "arm64",
+     "label": {
+      "ar": "تنزيل لأندرويد",
+      "en": "Download for Android"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sada",
+   "group": "app",
+   "status": "released",
+   "platform": "windows",
+   "star": 4,
+   "name": {
+    "ar": "صدى",
+    "en": "Sada"
+   },
+   "line": {
+    "ar": "تحويل الكلام العربي إلى نص على ويندوز، دون إنترنت.",
+    "en": "Arabic speech to text on Windows, fully offline."
+   },
+   "points": [
+    {
+     "ar": "يعمل بمحرّك Whisper على حاسوبك.",
+     "en": "Runs the Whisper engine on your computer."
+    },
+    {
+     "ar": "واجهة عربية من اليمين إلى اليسار، وتصدير إلى PDF عربي.",
+     "en": "Right-to-left Arabic interface and Arabic PDF export."
+    },
+    {
+     "ar": "دون تتبّع، ومفتوح المصدر بترخيص MIT.",
+     "en": "No tracking, open source under MIT."
+    }
+   ],
+   "requires": {
+    "ar": "ويندوز 10 أو 11 (64 بت)",
+    "en": "Windows 10 or 11 (64-bit)"
+   },
+   "repo": "sada",
+   "site": "https://ahmadmhmdsy.github.io/sada/",
+   "icon": "https://ahmadmhmdsy.github.io/sada/assets/icon-512.png",
+   "shots": {
+    "ar": [
+     "https://ahmadmhmdsy.github.io/sada/assets/sada-main.png"
+    ]
+   },
+   "assets": [
+    {
+     "match": "x64-setup\\.exe$",
+     "avoid": "offline",
+     "label": {
+      "ar": "تنزيل لويندوز",
+      "en": "Download for Windows"
+     }
+    },
+    {
+     "match": "\\.msi$",
+     "label": {
+      "ar": "مثبّت MSI",
+      "en": "MSI installer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bookera",
+   "group": "progress",
+   "status": "progress",
+   "platform": "android",
+   "name": {
+    "ar": "BookEra",
+    "en": "BookEra"
+   },
+   "line": {
+    "ar": "قارئ كتب ومستندات بالعربية والإنجليزية، مجاني ودون إعلانات، ويعمل دون إنترنت.",
+    "en": "A free, ad-free book and document reader in Arabic and English that works offline."
+   },
+   "points": [
+    {
+     "ar": "يفتح TXT وFB2 وDOCX وEPUB البسيط وPDF وCBZ، وصيغ أخرى قادمة.",
+     "en": "Opens TXT, FB2, DOCX, simple EPUB, PDF and CBZ, with more formats coming."
+    },
+    {
+     "ar": "لا يتصل بالإنترنت، وتبقى كتبك في مجلداتها.",
+     "en": "Makes no network calls, and your books stay in their own folders."
+    },
+    {
+     "ar": "مفتوح المصدر بترخيص GPLv3.",
+     "en": "Open source under GPLv3."
+    }
+   ],
+   "requires": {
+    "ar": "أندرويد",
+    "en": "Android"
+   },
+   "repo": "BookEra",
+   "assets": [
+    {
+     "match": "\\.apk$",
+     "avoid": "debug",
+     "label": {
+      "ar": "تنزيل لأندرويد",
+      "en": "Download for Android"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rafiq",
+   "group": "progress",
+   "status": "progress",
+   "platform": "android",
+   "name": {
+    "ar": "رفيق",
+    "en": "Rafiq"
+   },
+   "line": {
+    "ar": "شغّل وكلاء البرمجة على حاسوبك من هاتفك، ووافق على كل خطوة من الهاتف.",
+    "en": "Start coding agents on your PC from your phone, and approve each step from the phone."
+   },
+   "points": [
+    {
+     "ar": "خادم صغير على حاسوب ويندوز، وتطبيق على أندرويد.",
+     "en": "A small server on your Windows PC and an Android app."
+    },
+    {
+     "ar": "كل مهمة في نسخة عمل git خاصة بها.",
+     "en": "Each task gets its own git worktree."
+    },
+    {
+     "ar": "نسخة تجريبية 0.9، جُرّبت على المحاكي فقط حتى الآن.",
+     "en": "A 0.9 preview, tested only on emulators so far."
+    }
+   ],
+   "requires": {
+    "ar": "ويندوز 10 أو 11، وأندرويد 10 أو أحدث، وTailscale",
+    "en": "Windows 10 or 11, Android 10 or newer, and Tailscale"
+   },
+   "repo": "Rafiq",
+   "shots": {
+    "ar": [
+     "https://raw.githubusercontent.com/ahmadmhmdsy/Rafiq/main/docs/images/tasks.png",
+     "https://raw.githubusercontent.com/ahmadmhmdsy/Rafiq/main/docs/images/approval-alert.png"
+    ]
+   },
+   "assets": [
+    {
+     "match": "\\.apk$",
+     "avoid": "debug",
+     "label": {
+      "ar": "تنزيل لأندرويد",
+      "en": "Download for Android"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tashkeel",
+   "group": "model",
+   "status": "demo",
+   "platform": "model",
+   "name": {
+    "ar": "تشكيل نانو",
+    "en": "Tashkeel Nano"
+   },
+   "line": {
+    "ar": "يضيف التشكيل إلى النص العربي بنموذج صغير جداً (1.08 مليون معامل) يعمل داخل متصفحك.",
+    "en": "Adds diacritics (tashkeel) to Arabic text with a tiny model (1.08M parameters) that runs in your browser."
+   },
+   "points": [
+    {
+     "ar": "جرّبه هنا: قارن، وشكّل نصاً طويلاً، وقيّم النتيجة.",
+     "en": "Try it here: compare, diacritize long text and score the result."
+    },
+    {
+     "ar": "الأوزان متاحة بصيغتي PyTorch وONNX.",
+     "en": "Weights available in PyTorch and ONNX."
+    }
+   ],
+   "requires": {
+    "ar": "متصفح حديث",
+    "en": "A modern browser"
+   },
+   "repo": "tashkeel-nano",
+   "hf": "https://huggingface.co/ahmadsy/tashkeel-nano-1p1m",
+   "demo": "https://ahmadsy-tashkeel-compare.static.hf.space"
+  },
+  {
+   "id": "ocr",
+   "group": "model",
+   "status": "demo",
+   "platform": "model",
+   "name": {
+    "ar": "قارئ النص العربي نانو",
+    "en": "Arabic OCR Nano"
+   },
+   "line": {
+    "ar": "يقرأ صفحات عربية مطبوعة من الصور بنموذج من 1.85 مليون معامل، ويعمل على المعالج دون بطاقة رسوميات.",
+    "en": "Reads printed Arabic pages from images with a 1.85M-parameter model that runs on a plain CPU."
+   },
+   "points": [
+    {
+     "ar": "ارفع صورة صفحة، أو جرّب أحد المثالين.",
+     "en": "Upload a page image, or try one of the two examples."
+    },
+    {
+     "ar": "الزيارة الأولى تنزّل نحو 30 ميغابايت.",
+     "en": "The first visit downloads about 30 MB."
+    }
+   ],
+   "requires": {
+    "ar": "متصفح حديث",
+    "en": "A modern browser"
+   },
+   "repo": "arabic-ocr-nano",
+   "hf": "https://huggingface.co/ahmadsy/arabic-ocr-nano",
+   "demo": "https://ahmadsy-arabic-ocr-nano-demo.static.hf.space"
+  },
+  {
+   "id": "charchat",
+   "group": "model",
+   "status": "demo",
+   "platform": "model",
+   "name": {
+    "ar": "دردشة عربية صغيرة",
+    "en": "Arabic Char Chat 28M"
+   },
+   "line": {
+    "ar": "نموذج دردشة عربي صغير (28 مليون معامل) يعمل كاملاً داخل متصفحك.",
+    "en": "A small Arabic chat model (28M parameters) that runs entirely in your browser."
+   },
+   "points": [
+    {
+     "ar": "للأحاديث القصيرة، مع اقتراحات للبدء.",
+     "en": "For small talk, with suggested prompts to start."
+    },
+    {
+     "ar": "الزيارة الأولى تنزّل نحو 30 ميغابايت.",
+     "en": "The first visit downloads about 30 MB."
+    }
+   ],
+   "requires": {
+    "ar": "متصفح حديث",
+    "en": "A modern browser"
+   },
+   "hf": "https://huggingface.co/ahmadsy/arabic-char-chat-28m",
+   "demo": "https://ahmadsy-arabic-char-chat-28m-demo.static.hf.space"
+  },
+  {
+   "id": "translator",
+   "group": "model",
+   "status": "demo",
+   "platform": "model",
+   "name": {
+    "ar": "مترجم من الإنجليزية إلى العربية",
+    "en": "English to Arabic translator"
+   },
+   "line": {
+    "ar": "مترجم مضغوط بحجم 84 ميغابايت. الترجمات في هذا العرض محسوبة مسبقاً.",
+    "en": "A compressed 84 MB translator. The translations in this demo are precomputed."
+   },
+   "points": [
+    {
+     "ar": "يعرض جدول مقارنة، وطريقة تشغيله على جهازك.",
+     "en": "Shows a benchmark table and how to run it yourself."
+    }
+   ],
+   "requires": {
+    "ar": "متصفح حديث",
+    "en": "A modern browser"
+   },
+   "hf": "https://huggingface.co/ahmadsy/en-ar-distil-opus-mt",
+   "demo": "https://ahmadsy-en-ar-translator.static.hf.space"
+  }
+ ],
+ "lab": [
+  {
+   "name": "smolagents-ts",
+   "repo": "smolagents-ts",
+   "demo": "https://ahmadmhmdsy.github.io/smolagents-ts/example/index.html",
+   "line": {
+    "ar": "نقل مستقل وغير رسمي لمكتبة smolagents إلى TypeScript، مع عرض يعمل في المتصفح.",
+    "en": "An independent, unofficial TypeScript port of smolagents, with a demo that runs in the browser."
+   }
+  },
+  {
+   "name": "Vibe",
+   "repo": "vibe",
+   "line": {
+    "ar": "بيئة برمجة محلية: صف تطبيقاً، فيبنيه وكيل ويشغّله ويصلحه أمامك.",
+    "en": "A local vibe-coding IDE: describe an app, and an agent builds, runs and fixes it in a live preview."
+   }
+  },
+  {
+   "name": "Kuttab · كُتّاب",
+   "repo": "kuttab",
+   "line": {
+    "ar": "معلّم ذكي خاص يعمل محلياً مع أي نموذج، دون حساب أو خادم.",
+    "en": "A private, local-first AI tutor that works with any model, with no account or server."
+   }
+  },
+  {
+   "name": "Shura · شورى",
+   "repo": "shura",
+   "line": {
+    "ar": "محادثة عربية ترسل السؤال إلى عدة مزوّدين للذكاء الاصطناعي معاً وتعرض الأجوبة جنباً إلى جنب.",
+    "en": "An Arabic chat that sends one prompt to several AI providers and shows the answers side by side."
+   }
+  },
+  {
+   "name": "GoldCast",
+   "repo": "goldcast",
+   "line": {
+    "ar": "توقّع أسعار الذهب بأمانة: نماذج تُقارن بخطوط أساس بسيطة، مع لوحة عرض.",
+    "en": "Honest gold-price forecasting: models compared against simple baselines, with a dashboard."
+   }
+  },
+  {
+   "name": "nano-sllms",
+   "repo": "nano-sllms",
+   "line": {
+    "ar": "نماذج لغوية صغيرة تُدرَّب على بطاقة رسوميات منزلية.",
+    "en": "Small language models trained on a consumer GPU."
+   }
+  },
+  {
+   "name": "agent-context-template",
+   "repo": "agent-context-template",
+   "line": {
+    "ar": "حزمة سياق جاهزة لوكلاء البرمجة، مع فاحص ينبّهك حين تتقادم المستندات.",
+    "en": "A drop-in context pack for coding agents, with a validator that fails when the documents go stale."
+   }
+  },
+  {
+   "name": "agent_memory_study",
+   "repo": "agent_memory_study",
+   "line": {
+    "ar": "دراسات مسجّلة مسبقاً عن طريقة تذكّر وكلاء البرمجة للمشروع بين الجلسات.",
+    "en": "Pre-registered studies of how coding agents should remember a project across sessions."
+   }
+  },
+  {
+   "name": "auto-compact",
+   "repo": "auto-compact",
+   "line": {
+    "ar": "إضافة لـ Claude Code تحفظ السياق وتسترجعه عند ضغط المحادثة.",
+    "en": "A Claude Code plugin that archives and recalls context around compaction."
+   }
+  }
+ ]
 }

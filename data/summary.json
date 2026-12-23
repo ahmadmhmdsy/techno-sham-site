@@ -1,5 +1,25 @@
 [
  {
+  "id": "menu",
+  "tag": null,
+  "url": null
+ },
+ {
+  "id": "clinic",
+  "tag": null,
+  "url": null
+ },
+ {
+  "id": "shop",
+  "tag": null,
+  "url": null
+ },
+ {
+  "id": "design",
+  "tag": null,
+  "url": null
+ },
+ {
   "id": "sirrak",
   "tag": "v2.7.0",
   "url": "https://github.com/ahmadmhmdsy/sirrak/releases/download/v2.7.0/app-libre-release.apk"

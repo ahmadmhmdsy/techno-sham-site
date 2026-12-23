@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://ahmadmhmdsy.github.io/techno-sham-site/';
-const V = '9'; // bump to make browsers load new CSS/JS
+const V = '10'; // bump to make browsers load new CSS/JS
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/projects.json'), 'utf8'));
 const relPath = path.join(ROOT, 'data/releases.json');
 let rel = fs.existsSync(relPath) ? JSON.parse(fs.readFileSync(relPath, 'utf8')) : { repos: {} };
@@ -50,9 +50,12 @@ const STATUS = {
   early: { ar: 'نسخة مبكرة', en: 'Early version' },
   test: { ar: 'نسخة اختبار', en: 'Test version' },
   progress: { ar: 'قيد التطوير', en: 'In progress' },
-  demo: { ar: 'تجربة في المتصفح', en: 'Try it in the browser' }
+  demo: { ar: 'تجربة في المتصفح', en: 'Try it in the browser' },
+  template: { ar: 'قالب يعمل، جرّبه الآن', en: 'Working template, try it now' },
+  soon: { ar: 'قريباً', en: 'Coming soon' }
 };
 const GROUPS = [
+  ['product', { ar: 'منتجات نجهّزها لعملك', en: 'Products we set up for your business' }],
   ['app', { ar: 'تطبيقات تنزّلها الآن', en: 'Apps you can download' }],
   ['progress', { ar: 'قيد التطوير', en: 'In progress' }],
   ['model', { ar: 'نماذج عربية صغيرة تعمل في المتصفح', en: 'Small Arabic models that run in your browser' }]
@@ -146,19 +149,30 @@ ${B('li', { ar: 'قد يظهر تنبيه «Windows protected your PC» لأن �
 function shotsBlock(p) {
   if (!p.shots) return '';
   const wide = p.platform === 'windows';
-  const set = (list, l, cls) => `<div class="shots ${wide ? 'wide' : ''} ${cls}" role="list">${list.map((u, i) => `<figure role="listitem" class="${wide ? 'dev-lap' : 'dev-phone'} shot"><img src="${esc(u)}" alt="${esc(l === 'ar' ? `لقطة شاشة ${i + 1} من ${p.name.ar}` : `Screenshot ${i + 1} of ${p.name.en}`)}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
+  const cap = (i, l) => p.shotNames?.[i] ? p.shotNames[i][l] : null;
+  const set = (list, l, cls) => `<div class="shots ${wide ? 'wide' : ''} ${cls}" role="list">${list.map((u, i) => `<figure role="listitem" class="${wide ? 'dev-lap' : 'dev-phone'} shot"><img src="${esc(u)}" alt="${esc(cap(i, l) || (l === 'ar' ? `لقطة شاشة ${i + 1} من ${p.name.ar}` : `Screenshot ${i + 1} of ${p.name.en}`))}" loading="lazy" decoding="async">${cap(i, l) ? `<figcaption>${esc(cap(i, l))}</figcaption>` : ''}</figure>`).join('')}</div>`;
   const ar = p.shots.ar, en = p.shots.en || p.shots.ar;
-  return `<section class="gal" aria-labelledby="galh">${B('h2', { ar: 'لقطات من التطبيق', en: 'Screens from the app' }, 'id="galh"')}
+  return `<section class="gal" aria-labelledby="galh">${B('h2', p.shotsTitle || { ar: 'لقطات من التطبيق', en: 'Screens from the app' }, 'id="galh"')}${p.shotsNote ? B('p', p.shotsNote, 'class="note"') : ''}
 ${ar === en ? set(ar, 'ar', '') : set(ar, 'ar', 'only-ar') + set(en, 'en', 'only-en')}</section>`;
 }
 function demoBlock(p) {
   if (!p.demo) return '';
-  return `<section class="demo plate" aria-labelledby="demoh"><span class="ticks"><i></i><i></i><i></i><i></i></span>
+  return `<section class="demo plate${p.demoPhone ? ' phone' : ''}" aria-labelledby="demoh"><span class="ticks"><i></i><i></i><i></i><i></i></span>
 ${B('h2', { ar: 'جرّبه الآن', en: 'Try it now' }, 'id="demoh"')}
-${B('p', { ar: 'يعمل العرض داخل متصفحك. اضغط الزر ليبدأ التحميل.', en: 'The demo runs inside your browser. Press the button to start loading it.' }, 'class="note"')}
+${B('p', p.demoNote || { ar: 'يعمل العرض داخل متصفحك. اضغط الزر ليبدأ التحميل.', en: 'The demo runs inside your browser. Press the button to start loading it.' }, 'class="note"')}
 <div class="frame" data-src="${esc(p.demo)}" data-title="${esc(p.name.en)}"></div>
 <div class="acts">${BH('button', 'شغّل العرض هنا', 'Run the demo here', 'class="ts-btn wa" type="button" data-run')}${BH('a', 'افتحه في صفحة كاملة', 'Open it full screen', `class="ts-btn" href="${esc(p.demo)}" target="_blank" rel="noopener"`)}</div>
 </section>`;
+}
+function listBlock(items, title, id, tag = 'ul') {
+  if (!items?.length) return '';
+  return `<section aria-labelledby="${id}">${B('h2', title, `id="${id}"`)}<${tag} class="points${tag === 'ol' ? ' how' : ''}">${items.map(x => B('li', x)).join('')}</${tag}></section>`;
+}
+function askBlock(p, base) {
+  const wa = data.whatsapp && p.askMsg ? `https://wa.me/${data.whatsapp}?text=` : '';
+  return `<div class="plate ask"><span class="ticks"><i></i><i></i><i></i><i></i></span>${B('p', p.askLine || { ar: 'تريد تطبيقاً أو موقعاً مثله لعملك؟', en: 'Want an app or a site like this for your business?' })}
+<div class="acts">${wa ? `<a class="ts-btn wa" href="${wa}${encodeURIComponent(p.askMsg.ar)}" data-en="${esc(esc(p.askBtn.en))}" data-href-en="${wa}${encodeURIComponent(p.askMsg.en)}" target="_blank" rel="noopener">${esc(p.askBtn.ar)}</a>` : ''}
+${BH('a', 'اطلب مشروعك', 'Start a project', `class="ts-btn" href="${base}#start"`)}</div></div>`;
 }
 function projectPage(p, i, list) {
   const base = '../../', url = `${SITE}projects/${p.id}/`;
@@ -183,13 +197,14 @@ ${demoBlock(p)}
 ${shotsBlock(p)}
 <section aria-labelledby="whath">${B('h2', { ar: 'ما يقدّمه', en: 'What it does' }, 'id="whath"')}
 <ul class="points">${p.points.map(x => B('li', x)).join('')}</ul>
-<p class="req"><b>${BH('span', 'يحتاج:', 'Needs:')}</b> ${B('span', p.requires)}</p>
+${p.requires ? `<p class="req"><b>${BH('span', 'يحتاج:', 'Needs:')}</b> ${B('span', p.requires)}</p>` : ''}
 ${links ? `<ul class="links">${links}</ul>` : ''}
 </section>
+${listBlock(p.how, { ar: 'كيف يعمل', en: 'How it works' }, 'howh', 'ol')}
+${listBlock(p.tailor, { ar: 'ما نجهّزه لعملك', en: 'What we set up for your business' }, 'tailh')}
 </div>
 <aside class="pside">${downloadBlock(p)}
-<div class="plate ask"><span class="ticks"><i></i><i></i><i></i><i></i></span>${B('p', { ar: 'تريد تطبيقاً أو موقعاً مثله لعملك؟', en: 'Want an app or a site like this for your business?' })}
-${BH('a', 'اطلب مشروعك', 'Start a project', `class="ts-btn" href="${base}#start"`)}</div>
+${askBlock(p, base)}
 </aside>
 </div>
 <nav class="pnav" aria-label="مشاريع أخرى" data-label-en="Other projects">
@@ -214,7 +229,7 @@ ${B('p', { ar: 'مشاريع مفتوحة المصدر نبني بها ونجر�
 <main id="main" class="wrap pmain">
 <nav class="crumbs" aria-label="مسار الصفحة" data-label-en="Breadcrumb">${BH('a', 'الرئيسية', 'Home', `href="${base}"`)}</nav>
 <header class="ihead">${B('h1', { ar: 'كل أعمالنا', en: 'All our work' }, 'class="disp"')}
-${B('p', { ar: 'تطبيقات تنزّلها وتجرّبها، ونماذج تعمل في متصفحك، وأدوات مفتوحة المصدر. أزرار التنزيل تجلب أحدث نسخة دائماً.', en: 'Apps to download and try, models that run in your browser, and open-source tools. Download buttons always fetch the newest version.' }, 'class="lead"')}</header>
+${B('p', { ar: 'منتجات نجهّزها لعملك، وتطبيقات تنزّلها وتجرّبها، ونماذج تعمل في متصفحك، وأدوات مفتوحة المصدر. أزرار التنزيل تجلب أحدث نسخة دائماً.', en: 'Products we set up for your business, apps to download and try, models that run in your browser, and open-source tools. Download buttons always fetch the newest version.' }, 'class="lead"')}</header>
 ${groups}
 ${lab}
 </main>` + foot(base);

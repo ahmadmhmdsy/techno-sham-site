@@ -15,7 +15,7 @@ if (ring) { let s = '<g fill="none" stroke="#2EC4B6"><circle r="480" stroke-opac
 document.addEventListener('click', e => { const b = e.target.closest('[data-run]'); if (!b) return;
   const f = b.closest('section').querySelector('.frame'); if (!f || f.querySelector('iframe')) return;
   const i = document.createElement('iframe'); i.src = f.dataset.src; i.title = f.dataset.title; i.loading = 'lazy';
-  i.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-downloads allow-popups');
+  i.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox');
   i.allow = 'clipboard-write'; f.appendChild(i); f.classList.add('on'); b.hidden = true; i.focus(); });
 
 /* a short note when the app is for another kind of device */
@@ -24,5 +24,7 @@ function osNote() { const n = document.querySelector('.osnote'); if (!n) return;
   if (pl === 'android' && !isAndroid) t = isIOS ? (ar ? 'هذا التطبيق لأندرويد فقط، ولا يعمل على آيفون.' : 'This app is for Android only, and does not run on iPhone.') : (ar ? 'هذا التطبيق لأندرويد. افتح هذه الصفحة على هاتفك لتنزيله هناك.' : 'This app is for Android. Open this page on your phone to download it there.');
   if (pl === 'windows' && !isWin) t = ar ? 'هذا البرنامج لويندوز. افتح هذه الصفحة على حاسوبك لتنزيله.' : 'This program is for Windows. Open this page on your computer to download it.';
   n.textContent = t; n.hidden = !t; }
-TS.onLang(osNote); TS.apply();
+/* buttons with a WhatsApp message in each language swap their address with the language */
+function hrefs(L) { document.querySelectorAll('[data-href-en]').forEach(a => { if (!a.dataset.hrefAr) a.dataset.hrefAr = a.getAttribute('href'); a.setAttribute('href', L === 'ar' ? a.dataset.hrefAr : a.dataset.hrefEn); }); }
+TS.onLang(osNote); TS.onLang(hrefs); TS.apply();
 }

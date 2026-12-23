@@ -1,0 +1,31 @@
+.cats{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.cats .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.cats .wrap::-webkit-scrollbar{display:none}
+.cats a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.cats a[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{margin-top:16px}
+.search input{background:var(--card)}
+section.cat{scroll-margin-top:72px;margin-top:22px}
+section.cat h2{font-size:20px;margin-bottom:8px}
+.item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.item .grow{flex:1}
+.item h3{font-size:17px}
+.item p{margin:2px 0 6px;color:var(--mut);font-size:14.5px}
+.item img{width:84px;height:84px;object-fit:cover;border-radius:12px;flex:none}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--soft);margin-inline-end:6px}
+.tag.spicy{background:#FBE3DA;color:#8A2C0F}.tag.veg{background:#DDF1E4;color:#1E5A35}
+.item .add{min-width:44px;min-height:44px;border-radius:12px;border:0;background:var(--brand);color:var(--brand-ink);font-size:22px;cursor:pointer;flex:none}
+.item.out{opacity:.6}.item.out .add{background:var(--line);color:var(--mut);cursor:not-allowed;font-size:13px;padding:0 10px}
+.item .inCart{font-size:13px;color:var(--brand);font-weight:700}
+fieldset.opt{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:8px 12px}
+fieldset.opt legend{font-weight:700;padding:0 6px}
+fieldset.opt label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+fieldset.opt label span.grow{flex:1}
+fieldset.opt input{width:20px;height:20px;accent-color:var(--brand)}
+.addrow{display:flex;gap:12px;align-items:center;margin-top:6px}
+.addrow .grow{flex:1}
+.lines{list-style:none;margin:0 0 14px;padding:0}
+.lines li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lines .grow{flex:1}
+.lines small{display:block;color:var(--mut)}
+.peek{margin:6px 0 14px}.peek summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--brand)}

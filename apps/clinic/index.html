@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حجز موعد | نموذج من شام للتقنية</title>
+<meta name="description" content="صفحة طلب موعد لعيادة، والتأكيد على واتساب. نموذج يعمل لعيادة وهمية.">
+<meta name="theme-color" content="#1D6F8A">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../kit/kit.css?v=1">
+<link rel="stylesheet" href="clinic.css?v=1">
+</head>
+<body>
+<a class="sr" href="#book" id="skip">انتقل إلى الحجز</a>
+<div class="sample" id="sample" hidden><div class="wrap"><span id="sampleTxt"></span><a id="sampleLink" href="../../projects/clinic/"></a></div></div>
+<header class="top"><div class="wrap">
+  <div class="mark" id="mark" aria-hidden="true"></div>
+  <div class="grow"><h1 id="bizName"></h1><p id="tagline"></p></div>
+  <button class="lang" id="langBtn" type="button"></button>
+</div></header>
+<main class="wrap" id="book">
+  <ol class="steps" id="steps"></ol>
+  <section class="step" id="s1" aria-labelledby="h1"><h2 id="h1"></h2>
+    <div class="chips" id="specs" role="group"></div>
+    <div id="docs"></div></section>
+  <section class="step" id="s2" aria-labelledby="h2" hidden><h2 id="h2"></h2>
+    <div class="days" id="days" role="group"></div>
+    <h3 id="h3" class="sub"></h3>
+    <div class="times" id="times" role="group"></div>
+    <p class="note" id="noTimes" hidden></p>
+    <button class="btn" type="button" id="back1"></button></section>
+  <section class="step" id="s3" aria-labelledby="h4" hidden><h2 id="h4"></h2>
+    <div class="pick" id="pick"></div>
+    <form id="form" novalidate>
+      <div class="seg" id="who" role="group"></div>
+      <div class="field"><label for="pname" id="nameL"></label><input id="pname" autocomplete="name" required maxlength="60"><span class="err" id="nameE" hidden></span></div>
+      <div class="field"><label for="pphone" id="phoneL"></label><input id="pphone" type="tel" inputmode="tel" autocomplete="tel" required dir="ltr" placeholder="07XX XXX XXXX"><span class="err" id="phoneE" hidden></span></div>
+      <div class="seg" id="kind" role="group"></div>
+      <p class="note" id="privacy"></p>
+      <details class="peek"><summary id="peekS"></summary><div class="msg" id="msg"></div></details>
+      <button class="btn main block" type="submit" id="send"></button>
+      <p class="note" id="sendNote"></p>
+      <button class="btn" type="button" id="back2"></button>
+    </form></section>
+  <section class="step" id="s4" aria-labelledby="h5" hidden tabindex="-1"><h2 id="h5"></h2><p id="doneP"></p>
+    <a class="btn main block" id="again" href="#" target="_blank" rel="noopener"></a>
+    <button class="btn block" type="button" id="restart"></button></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<div class="sr" aria-live="polite" id="live"></div>
+<script src="../kit/kit.js?v=1"></script>
+<script src="clinic.js?v=1"></script>
+</body>
+</html>
