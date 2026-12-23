@@ -16,7 +16,7 @@
     itemNote: { ar: 'ملاحظة على هذا الطبق (اختياري)', en: 'Note for this dish (optional)' },
     addFor: { ar: 'أضف إلى السلة', en: 'Add to cart' },
     close: { ar: 'إغلاق', en: 'Close' },
-    cart: { ar: 'سلتك', en: 'Your cart' }, items: { ar: 'طلبات', en: 'items' }, viewCart: { ar: 'عرض السلة', en: 'View cart' },
+    cart: { ar: 'سلتك', en: 'Your cart' }, items: { one: 'طبق واحد', two: 'طبقان', few: 'أطباق', many: 'طبقاً', en1: 'item', en: 'items' }, viewCart: { ar: 'عرض السلة', en: 'View cart' },
     delivery: { ar: 'توصيل', en: 'Delivery' }, pickup: { ar: 'استلام من المطعم', en: 'Pick up' },
     zone: { ar: 'منطقة التوصيل', en: 'Delivery area' }, pickZone: { ar: 'اختر منطقتك', en: 'Choose your area' },
     name: { ar: 'الاسم', en: 'Name' }, phone: { ar: 'رقم الهاتف', en: 'Phone number' },
@@ -94,7 +94,7 @@
   }
   function bar() {
     const n = count(); $('#bar').hidden = !n;
-    $('#cartCount').textContent = `${t(W.viewCart)} · ${n} ${t(W.items)}`; $('#cartSum').textContent = money(subtotal());
+    $('#cartCount').textContent = `${t(W.viewCart)} · ${Kit.count(n, W.items)}`; $('#cartSum').textContent = money(subtotal());
   }
   /* item sheet */
   let cur_ = null, qty = 1;
@@ -117,7 +117,7 @@
     same ? same.q = Math.min(20, same.q + l.q) : cart.push(l);
     save(); list(); bar(); $('#live').textContent = `${t(W.added)} ${t(name)}`;
   }
-  $('#itemAdd').onclick = () => { addLine({ id: cur_.id, pick: picks(), note: $('#itemNote').value.trim(), q: qty }, cur_.name); Kit.close($('#itemSheet')); };
+  $('#itemAdd').onclick = () => { addLine({ id: cur_.id, pick: picks(), note: $('#itemNote').value.trim(), q: qty }, cur_.name); Kit.close($('#itemSheet'), document.querySelector(`[data-add="${cur_.id}"]`)); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; const it = byId(b.dataset.add);
     if (it.options?.length) return openItem(it.id);
     addLine({ id: it.id, pick: {}, note: '', q: 1 }, it.name); document.querySelector(`[data-add="${it.id}"]`)?.focus(); });
@@ -129,7 +129,7 @@
       <div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="${esc((l.q === 1 ? t(W.remove) : '−1') + ' ' + t(it.name))}">${l.q === 1 ? '×' : '−'}</button><output>${l.q}</output><button type="button" data-q="${i}" data-d="1" aria-label="${esc('+1 ' + t(it.name))}">+</button></div></li>`; }).join('') : `<li class="note">${esc(t(W.empty))}</li>`;
   }
   $('#lines').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; const l = cart[+b.dataset.q]; l.q += +b.dataset.d; if (l.q <= 0) cart.splice(+b.dataset.q, 1);
-    save(); lines(); sums(); list(); bar(); if (!cart.length) Kit.close($('#cartSheet')); else ($('#lines [data-q]') || $('#cartX')).focus(); });
+    save(); lines(); sums(); list(); bar(); if (!cart.length) Kit.close($('#cartSheet'), $('#q')); else ($('#lines [data-q]') || $('#cartX')).focus(); });
   function modeUi() {
     const ar = Kit.L === 'ar', opts = [M.zones?.length && ['delivery', W.delivery], M.pickup && ['pickup', W.pickup]].filter(Boolean);
     $('#mode').hidden = opts.length < 2;
