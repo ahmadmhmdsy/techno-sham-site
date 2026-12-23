@@ -50,9 +50,9 @@
   const clock = m => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'), ar = Kit.L === 'ar'; const h12 = ((h + 11) % 12) + 1;
     return ar ? `${h12}:${mm} ${h < 12 ? 'ص' : 'م'}` : `${h12}:${mm} ${h < 12 ? 'AM' : 'PM'}`; };
 
-  function go(n) { ['s1', 's2', 's3', 's4'].forEach((id, i) => $('#' + id).hidden = i !== n - 1);
+  function go(n, quiet) { ['s1', 's2', 's3', 's4'].forEach((id, i) => $('#' + id).hidden = i !== n - 1);
     $('#steps').innerHTML = W.steps.map((s, i) => `<li class="${i + 1 === n ? 'on' : i + 1 < n ? 'done' : ''}"${i + 1 === n ? ' aria-current="step"' : ''}>${esc(t(s))}</li>`).join('');
-    $('#steps').hidden = n === 4; const h = $(`#s${n} h2`); h.tabIndex = -1; h.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
+    $('#steps').hidden = n === 4; if (quiet) return; const h = $(`#s${n} h2`); h.tabIndex = -1; h.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
   function header() {
     const ar = Kit.L === 'ar'; document.title = `${t(C.name)} | ${ar ? 'حجز موعد' : 'Book a visit'}`;
     $('#skip').textContent = t(W.skip); $('#mark').textContent = t(C.mark); $('#bizName').textContent = t(C.name); $('#tagline').textContent = t(C.tagline);
@@ -116,6 +116,6 @@
     const url = Kit.wa(C.whatsapp, message()); $('#again').href = url; window.open(url, '_blank', 'noopener'); go(4);
   });
   $('#langBtn').onclick = () => Kit.setLang(Kit.L === 'ar' ? 'en' : 'ar');
-  Kit.onLang(() => { header(); docs(); if (st.doc) days(); if (st.time != null) { pickBox(); segs(); refresh(); } go(+(['s1', 's2', 's3', 's4'].findIndex(id => !$('#' + id).hidden)) + 1 || 1); });
+  Kit.onLang(() => { header(); docs(); if (st.doc) days(); if (st.time != null) { pickBox(); segs(); refresh(); } go((['s1', 's2', 's3', 's4'].findIndex(id => !$('#' + id).hidden) + 1) || 1, true); });
   Kit.init();
 })();

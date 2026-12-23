@@ -13,7 +13,8 @@ body{padding-bottom:40px}
 .doc .av{width:46px;height:46px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:700;flex:none}
 .doc b{display:block;font-size:17px}.doc small{color:var(--mut);font-size:14px}
 .doc .next{margin-inline-start:auto;color:var(--mut);font-size:13px}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
 .days button{flex:none;width:72px;min-height:72px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .days button b{font-size:20px;font-variant-numeric:tabular-nums}.days button small{font-size:12.5px;color:var(--mut)}
 .days button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}.days button[aria-pressed=true] small{color:#fff}
@@ -25,3 +26,4 @@ body{padding-bottom:40px}
 .pick small{display:block;font-weight:400;color:var(--mut)}
 .step .btn+.btn,.step form>.btn:last-child{margin-top:10px}
 .peek{margin:6px 0 14px}.peek summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--brand)}
+.step h2:focus{outline:none}
