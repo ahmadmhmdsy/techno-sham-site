@@ -61,7 +61,8 @@ const GROUPS = [
   ['model', { ar: 'نماذج عربية صغيرة تعمل في المتصفح', en: 'Small Arabic models that run in your browser' }]
 ];
 const ICON_FALLBACK = '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#2EC4B6" stroke-width="2"><rect x="9" y="9" width="22" height="22" rx="2"/><rect x="9" y="9" width="22" height="22" rx="2" transform="rotate(45 20 20)"/></g></svg>';
-const icon = p => p.icon ? `<img src="${esc(p.icon)}" alt="" width="64" height="64" loading="lazy">` : ICON_FALLBACK;
+/* local icons are written for project pages (two levels down); the list page is one level down */
+const icon = (p, up = '../../') => p.icon ? `<img src="${esc(p.icon.startsWith('../../') ? up + p.icon.slice(6) : p.icon)}" alt="" width="64" height="64" loading="lazy">` : ICON_FALLBACK;
 
 function head({ base, titleAr, titleEn, descAr, url }) {
   return `<!DOCTYPE html>
@@ -237,7 +238,7 @@ function indexPage() {
   const base = '../', url = `${SITE}projects/`;
   const row = p => { const r = p.repo ? rel.repos?.[p.repo] : null;
     const meta = r && p.assets ? `<span class="meas">${esc(r.tag)}</span>` : '';
-    return `<li class="prow"><a href="${p.id}/"><span class="picon sm">${icon(p)}</span><span class="ptxt">${B('b', p.name)}${B('span', p.line)}</span><span class="pmeta">${B('span', STATUS[p.status], `class="badge s-${p.status}"`)}${meta}</span></a></li>`; };
+    return `<li class="prow"><a href="${p.id}/"><span class="picon sm">${icon(p, '../')}</span><span class="ptxt">${B('b', p.name)}${B('span', p.line)}</span><span class="pmeta">${B('span', STATUS[p.status], `class="badge s-${p.status}"`)}${meta}</span></a></li>`; };
   const groups = GROUPS.map(([g, title]) => { const ps = data.projects.filter(p => p.group === g); if (!ps.length) return '';
     return `<section aria-labelledby="g-${g}">${B('h2', title, `id="g-${g}"`)}<ul class="plist">${ps.map(row).join('')}</ul></section>`; }).join('\n');
   const lab = `<section aria-labelledby="g-lab">${B('h2', { ar: 'المختبر: أدوات للمطوّرين', en: 'The lab: tools for developers' }, 'id="g-lab"')}
