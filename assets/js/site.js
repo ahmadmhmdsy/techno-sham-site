@@ -35,9 +35,9 @@ function box(){ if(boxC) return boxC;
  const y0=70,y1=Math.max(y0+160,ct-16); return boxC={x:W/2,y:(y0+y1)/2,w:W-m*2,h:y1-y0,side:false}; }
 function sample(w){const fam=TS.L==='ar'?'"Reem Kufi"':'"Space Grotesk"',m0=document.createElement('canvas').getContext('2d'),b=box();
  let fs=Math.min(b.h*.5,b.w/(w.length*.5));m0.font=`700 ${fs}px ${fam}`;const m=m0.measureText(w).width;if(m>b.w*.9)fs*=b.w*.9/m;
- const st=Math.max(3,Math.round(fs/22)),ow=Math.ceil(W/st),oh=Math.ceil(H/st),o=document.createElement('canvas');o.width=ow;o.height=oh;
+ const st=Math.max(3,Math.round(fs/26)),ow=Math.ceil(W/st),oh=Math.ceil(H/st),o=document.createElement('canvas');o.width=ow;o.height=oh;
  const ox=o.getContext('2d',{willReadFrequently:true});ox.scale(1/st,1/st);ox.font=`700 ${fs}px ${fam}`;ox.textAlign='center';ox.textBaseline='middle';ox.fillStyle='#fff';ox.fillText(w,b.x,b.y);
- const d=ox.getImageData(0,0,ow,oh).data,out=[];for(let y=0;y<oh;y++)for(let x=0;x<ow;x++)if(d[(y*ow+x)*4+3]>128)out.push([x*st,y*st]);return out;}
+ const d=ox.getImageData(0,0,ow,oh).data,out=[];for(let y=0;y<oh;y++)for(let x=0;x<ow;x++)if(d[(y*ow+x)*4+3]>128)out.push([(x+(rnd(x*13+y*7)-.5)*.6)*st,(y+(rnd(x*5+y*11+1)-.5)*.6)*st]);return out;}   /* a little jitter so the name reads as stars, not a dot-matrix sign */
 function form(k){const key=TS.L+k,tg=SC[key]||(SC[key]=sample(words()[k]));if(!tg.length)return;
  while(pts.length<Math.max(tg.length,LITE?200:W<700?350:700)){const i=pts.length;pts.push({x:rnd(i)*W,y:rnd(i+3)*H,vx:0,vy:0,sx:rnd(i)*W,sy:rnd(i+3)*H,r:rnd(i+5)**3*1.5+.4,tw:rnd(i+9)*6,g:rnd(i+2)<.06});}
  pts.forEach((p,i)=>{const q=tg[i%tg.length];p.tx=i<tg.length?q[0]:p.sx;p.ty=i<tg.length?q[1]:p.sy;if(!TS.RM){p.vx+=(Math.random()-.5)*14;p.vy+=(Math.random()-.5)*14;}});scat=false;}
