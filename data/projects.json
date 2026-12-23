@@ -108,6 +108,18 @@
    "askMsg": {
     "ar": "مرحباً، أريد قائمة طعام تستقبل الطلبات لمطعمي.",
     "en": "Hello, I want an online menu that takes orders for my restaurant."
+   },
+   "shots": {
+    "ar": [
+     "../../assets/work/menu-ar.jpg"
+    ],
+    "en": [
+     "../../assets/work/menu-en.jpg"
+    ]
+   },
+   "shotsTitle": {
+    "ar": "شاشة من القالب",
+    "en": "A screen from the template"
    }
   },
   {
@@ -207,6 +219,18 @@
    "askMsg": {
     "ar": "مرحباً، أريد صفحة حجز مواعيد لعيادتي.",
     "en": "Hello, I want an appointment booking page for my clinic."
+   },
+   "shots": {
+    "ar": [
+     "../../assets/work/clinic-ar.jpg"
+    ],
+    "en": [
+     "../../assets/work/clinic-en.jpg"
+    ]
+   },
+   "shotsTitle": {
+    "ar": "شاشة من القالب",
+    "en": "A screen from the template"
    }
   },
   {

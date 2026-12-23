@@ -59,7 +59,7 @@
   const count = () => cart.reduce((s, l) => s + l.q, 0);
   const zone = () => M.zones?.find(z => z.id === $('#zone').value);
   const fee = () => mode === 'delivery' ? (zone()?.fee || 0) : 0;
-  const pickText = l => { const it = byId(l.id); return (it.options || []).flatMap(o => (l.pick[o.id] || []).map(i => t(o.choices[i].name))).join('، '); };
+  const pickText = l => { const it = byId(l.id); return (it.options || []).flatMap(o => (l.pick[o.id] || []).map(i => t(o.choices[i].name))).join(Kit.L === 'ar' ? '، ' : ', '); };
 
   function header() {
     const L = Kit.L, ar = L === 'ar';
