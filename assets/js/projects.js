@@ -14,7 +14,7 @@ if (ring) { let s = '<g fill="none" stroke="#2EC4B6"><circle r="480" stroke-opac
 /* demos load only when asked, so a phone on mobile data doesn't pay for them */
 document.addEventListener('click', e => { const b = e.target.closest('[data-run]'); if (!b) return;
   const f = b.closest('section').querySelector('.frame'); if (!f || f.querySelector('iframe')) return;
-  const i = document.createElement('iframe'); i.src = f.dataset.src; i.title = f.dataset.title; i.loading = 'lazy';
+  const i = document.createElement('iframe'); const own = f.dataset.src.startsWith('../'); i.src = f.dataset.src + (own ? (f.dataset.src.includes('?') ? '&' : '?') + 'lang=' + TS.L : ''); i.title = f.dataset.title; i.loading = 'lazy';
   i.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox');
   i.allow = 'clipboard-write'; f.appendChild(i); f.classList.add('on'); b.hidden = true; i.focus(); });
 

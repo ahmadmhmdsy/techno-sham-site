@@ -62,3 +62,5 @@ a{color:var(--brand)}
 .foot{max-width:720px;margin:40px auto 0;padding:0 16px;color:var(--mut);font-size:13px;text-align:center}
 .foot a{color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* inside a project page's frame, links that would leave the template stay hidden */
+html.framed #sampleLink,html.framed .foot a{display:none}

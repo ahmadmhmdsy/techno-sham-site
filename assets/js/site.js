@@ -101,7 +101,7 @@ $('#txt').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!
  scrollTo({top:g.top+(k+.5)/P.length*(g.h-innerHeight),behavior:TS.RM?'auto':'smooth'});});
 
 /* ---- build ---- */
-const CODE=[['c','// clinic · demo build'],['k','export default function Home() {'],['','  return <Page dir="rtl">'],['','    <Header>'],['s','      عيادة النور'],['','    </Header>'],['','    <NextSlot slot={next} />'],['','    {specialties.map(s =>'],['','      <Specialty name={s} />)}'],['','    <BookButton>'],['s','      احجز الآن'],['','    </BookButton>'],['','  </Page>'],['k','}']];
+const CODE=[['c','// clinic booking · step 2'],['k','function pickTime(doctor) {'],['','  return <Step dir="rtl">'],['','    <Title>'],['s','      اختر اليوم والوقت'],['','    </Title>'],['','    <Days from={today} count={14} />'],['','    {slots(doctor).map(t =>'],['','      <Time at={t} />)}'],['','    <Back>'],['s','      رجوع'],['','    </Back>'],['','  </Step>'],['k','}']];
 let bst=-1, lastN=-1;
 function setStage(i){if(i===bst)return;bst=i;$('#bpin').className='pin st'+i;[...$('#legend').children].forEach((d,k)=>d.classList.toggle('on',k===i));
  if(i===3) $('#lv').innerHTML=$('#ds').innerHTML; /* the live screen comes alive as it ships */}

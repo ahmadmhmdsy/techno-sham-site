@@ -24,5 +24,5 @@ window.Kit = (() => {
       const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
   document.addEventListener('click', e => { if (e.target.classList?.contains('sheet')) close(e.target); const c = e.target.closest('[data-close]'); if (c) close(c.closest('.sheet')); });
   const phoneOk = p => /^(\+?964|0)?7\d{9}$/.test(String(p).replace(/[\s-]/g, ''));
-  return { get L() { return L; }, t, esc, money, wa, setLang, onLang: f => subs.push(f), open, close, count, phoneOk, init() { setLang(L); } };
+  return { get L() { return L; }, t, esc, money, wa, setLang, onLang: f => subs.push(f), open, close, count, phoneOk, init() { try { if (window.top !== window) document.documentElement.classList.add('framed'); } catch (e) { document.documentElement.classList.add('framed'); } setLang(L); } };
 })();
