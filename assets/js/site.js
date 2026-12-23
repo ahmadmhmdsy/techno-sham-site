@@ -24,13 +24,19 @@ let W,H,cur='',loc=0,t=0,mx=-1e4,my=-1e4;
 let pts=[], word=-1, scat=false, SC={};
 const words=()=>TS.L==='ar'?['شام للتقنية','مواقع','تطبيقات']:['Techno-Sham','Websites','Apps'];
 const rnd=n=>{const x=Math.sin(n*9301+49297)*233280;return x-Math.floor(x);};
-const wide=()=>W>900;
-function size(){const d=LITE?1:Math.min(W<700?1.5:2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);word=-1;SC={};pts.forEach((p,i)=>{p.sx=rnd(i)*W;p.sy=rnd(i+3)*H;});placeNodes();kick();}
+function size(){const d=LITE?1:Math.min(W<700?1.5:2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);word=-1;SC={};boxC=null;ctrC=null;pts.forEach((p,i)=>{p.sx=rnd(i)*W;p.sy=rnd(i+3)*H;});placeNodes();kick();}
 /* the name is drawn on a small canvas (one pixel per sampling step) so phones read far fewer pixels */
-function sample(w){const fam=TS.L==='ar'?'"Reem Kufi"':'"Space Grotesk"',m0=document.createElement('canvas').getContext('2d');
- let fs=Math.min(W/(w.length*.55),H*.3);m0.font=`700 ${fs}px ${fam}`;const m=m0.measureText(w).width;if(m>W*.86)fs*=W*.86/m;
- const st=Math.max(3,Math.round(fs/18)),ow=Math.ceil(W/st),oh=Math.ceil(H/st),o=document.createElement('canvas');o.width=ow;o.height=oh;
- const ox=o.getContext('2d',{willReadFrequently:true});ox.scale(1/st,1/st);ox.font=`700 ${fs}px ${fam}`;ox.textAlign='center';ox.textBaseline='middle';ox.fillStyle='#fff';ox.fillText(w,W/2,H*(wide()?.42:.24));
+/* the free part of the screen beside or above the hero text: the letters and the constellation live there, never under the text */
+let boxC=null;
+function box(){ if(boxC) return boxC;
+ const cl=E.rcopy.offsetLeft, cw=E.rcopy.offsetWidth, ct=E.rcopy.offsetTop||H*.55, m=24;
+ if(cw&&W>900){ const ar=TS.L==='ar', x0=ar?90:cl+cw+m*2, x1=ar?cl-m*2:W-90;   /* 90px keeps clear of the chapter rail */
+  if(x1-x0>=400) return boxC={x:(x0+x1)/2,y:H*.45,w:x1-x0,h:H*.5,side:true}; }
+ const y0=70,y1=Math.max(y0+160,ct-16); return boxC={x:W/2,y:(y0+y1)/2,w:W-m*2,h:y1-y0,side:false}; }
+function sample(w){const fam=TS.L==='ar'?'"Reem Kufi"':'"Space Grotesk"',m0=document.createElement('canvas').getContext('2d'),b=box();
+ let fs=Math.min(b.h*.5,b.w/(w.length*.5));m0.font=`700 ${fs}px ${fam}`;const m=m0.measureText(w).width;if(m>b.w*.9)fs*=b.w*.9/m;
+ const st=Math.max(3,Math.round(fs/22)),ow=Math.ceil(W/st),oh=Math.ceil(H/st),o=document.createElement('canvas');o.width=ow;o.height=oh;
+ const ox=o.getContext('2d',{willReadFrequently:true});ox.scale(1/st,1/st);ox.font=`700 ${fs}px ${fam}`;ox.textAlign='center';ox.textBaseline='middle';ox.fillStyle='#fff';ox.fillText(w,b.x,b.y);
  const d=ox.getImageData(0,0,ow,oh).data,out=[];for(let y=0;y<oh;y++)for(let x=0;x<ow;x++)if(d[(y*ow+x)*4+3]>128)out.push([x*st,y*st]);return out;}
 function form(k){const key=TS.L+k,tg=SC[key]||(SC[key]=sample(words()[k]));if(!tg.length)return;
  while(pts.length<Math.max(tg.length,LITE?200:W<700?350:700)){const i=pts.length;pts.push({x:rnd(i)*W,y:rnd(i+3)*H,vx:0,vy:0,sx:rnd(i)*W,sy:rnd(i+3)*H,r:rnd(i+5)**3*1.5+.4,tw:rnd(i+9)*6,g:rnd(i+2)<.06});}
@@ -41,10 +47,8 @@ const SN=[{ar:'النسر الطائر',en:'Altair',m:'the flying eagle'},{ar:'�
 const starLine=s=>TS.L==='ar'?`${s.ar} · <span lang="en">${s.en}</span>`:`${s.en} · ${s.m} (<span lang="ar">${s.ar}</span>)`;
 const nodes=SN.map((s,i)=>({s,p:P[i]||null}));
 let ctrC=null;
-function ctr(){ if(ctrC) return ctrC;
- if(wide()) return ctrC={x:TS.L==='ar'?W*.32:W*.68,y:H*.45,R:Math.min(W*.18,H*.26)};
- const top=E.rcopy.offsetTop||H*.55, av=Math.max(180,top-70);   /* phones: the constellation sits above the copy */
- return ctrC={x:W/2,y:64+av/2,R:Math.max(60,Math.min(W*.34,av/2-36))}; }
+function ctr(){ if(ctrC) return ctrC; const b=box();   /* labels hang 60px below each star, so leave room */
+ return ctrC={x:b.x,y:b.y-(b.side?0:10),R:Math.max(60,Math.min(b.w*.36,b.h/2-46,H*.26))}; }
 function npos(i){const c=ctr(),a=-Math.PI/2+i*Math.PI/4+rot*.4;return{x:c.x+Math.cos(a)*c.R,y:c.y+Math.sin(a)*c.R};}
 let NB=[];
 function buildNodes(){E.nodes.innerHTML=nodes.map((n,i)=>{const nm=n.p?TS.t(n.p.name):(TS.L==='ar'?'مشروعك':'Your project');const al=n.p?nm:(TS.L==='ar'?'مكان لمشروعك':'A place for your project');
@@ -137,7 +141,7 @@ $('#brief').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 
 /* ---- geometry is measured once per layout, never inside the scroll handler ---- */
 let G={};
-function measure(){const y=scrollY;CH.forEach(s=>{const r=s.getBoundingClientRect();G[s.id]={top:r.top+y,h:r.height};});G.max=document.documentElement.scrollHeight-innerHeight;ctrC=null;}
+function measure(){const y=scrollY;CH.forEach(s=>{const r=s.getBoundingClientRect();G[s.id]={top:r.top+y,h:r.height};});G.max=document.documentElement.scrollHeight-innerHeight;ctrC=null;boxC=null;}
 const pr=id=>{const g=G[id];if(!g)return 0;const sp=g.h-innerHeight;return sp>0?Math.min(.9999,Math.max(0,(scrollY-g.top)/sp)):0;};
 
 function fill(){
