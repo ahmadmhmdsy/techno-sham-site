@@ -35,7 +35,7 @@ python3 -m http.server 8000
 2. In the repository, open Settings, then Pages, and choose "Deploy from a branch", branch `main`, folder `/ (root)`.
 3. The site appears at `https://<user>.github.io/<repo>/`.
 
-Once the final address is known, change `og:image` in `index.html` to the full address of `assets/img/og.png`, and add `og:url` and a canonical link, so link previews show the picture.
+The live address is `https://ahmadmhmdsy.github.io/techno-sham-site/`. If the site moves to its own domain, change the canonical link, `og:url` and `og:image` in `index.html`.
 
 ## Accessibility and motion
 
