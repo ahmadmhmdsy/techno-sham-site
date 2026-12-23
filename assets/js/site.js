@@ -154,6 +154,9 @@ function fill(){
  const has=!!SITE.whatsapp;
  document.querySelectorAll('a.ts-btn.wa[href="#start"],a.ts-btn.wa[href^="https://wa.me"],#navWa').forEach(a=>{if(a.closest('#card,#bout'))return;const l=TS.waLink('');a.href=l;if(has){a.target='_blank';a.rel='noopener';}
   if(a.id==='navWa')a.hidden=!has;else a.textContent=TS.t(has?TS.wa:TS.waNone);});
+ const wa=SITE.whatsapp?TS.waLink(''):'',mail=SITE.email?'mailto:'+SITE.email:'',tel=SITE.phone?'tel:'+SITE.phone.replace(/\s/g,''):'';
+ $('#contact').innerHTML=[wa&&`<li><a class="ts-btn wa" href="${wa}" target="_blank" rel="noopener">${ar?'واتساب':'WhatsApp'} · <bdi dir="ltr">${TS.esc(SITE.phone)}</bdi></a></li>`,tel&&`<li><a href="${tel}">${ar?'اتصل بنا':'Call us'} · <bdi dir="ltr">${TS.esc(SITE.phone)}</bdi></a></li>`,mail&&`<li><a href="${mail}">${ar?'البريد':'Email'} · <bdi dir="ltr">${TS.esc(SITE.email)}</bdi></a></li>`].filter(Boolean).join('');
+ $('#fcontact').innerHTML=[wa&&`<a href="${wa}" target="_blank" rel="noopener">${ar?'واتساب':'WhatsApp'}</a>`,mail&&`<a href="${mail}"><bdi dir="ltr">${TS.esc(SITE.email)}</bdi></a>`].filter(Boolean).join(' · ');
  const sn=$('#snote'),city=SITE.city&&TS.t(SITE.city);sn.hidden=!city;if(city)sn.textContent=(ar?'نعمل من ':'We work from ')+city+(ar?'، ونخدم العملاء في كل العراق.':', with clients across Iraq.');
  dial(); brief(); buildNodes(); workHeight(); size(); measure(); wcur=-1; bst=-1; sv=-1; lastN=-1; cur=''; onScroll(); if(openI>=0) openCard(openI);
 }

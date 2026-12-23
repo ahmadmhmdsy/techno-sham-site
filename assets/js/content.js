@@ -3,7 +3,10 @@
 window.SITE = {
   // WhatsApp number in international form, digits only, e.g. '9647701234567'.
   // While it is empty, the WhatsApp buttons read "Write your request" and scroll to the brief builder.
-  whatsapp: '',
+  whatsapp: '9647841703018',
+  // shown in the contact block and footer
+  phone: '+964 784 170 3018',
+  email: 'ahmad2002bc@gmail.com',
   city: { ar: '', en: '' }
 };
 window.TS = (() => {

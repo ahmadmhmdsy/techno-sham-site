@@ -200,6 +200,9 @@ main{position:relative;z-index:2}
 .msg{border:1px solid var(--eng2);border-radius:var(--r-ctl);padding:14px;white-space:pre-wrap;margin:10px 0 14px;background:var(--night)}
 #bout .note{margin:12px 0 0}
 .foot{position:relative;z-index:2;padding:60px 0 90px;background:var(--night);border-top:1px solid var(--eng3);color:var(--mut)}
+.contact{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.contact a:not(.ts-btn){display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+.fcontact a{color:var(--eng)}
 .footrow{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 .noscript{padding:120px 20px}
 
