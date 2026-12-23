@@ -119,12 +119,12 @@ ${B('p', { ar: 'لا توجد نسخة للتنزيل بعد. يظهر زر ال
 </section>`;
   }
   const btns = p.assets.map((s, i) => { const a = pick(r, s); if (!a) return '';
-    return `<a class="ts-btn${i === 0 ? ' wa' : ''}" href="${esc(a.url)}" data-os="${p.platform}" data-en="${esc(esc(s.label.en) + ' · ' + fmtSize(a.size, 'en'))}">${esc(s.label.ar)} · ${fmtSize(a.size, 'ar')}</a>`; }).join('');
+    return `<a class="ts-btn${i === 0 ? ' wa' : ''}" href="${esc(a.url)}" data-os="${p.platform}" data-en="${esc('<bdi>' + esc(s.label.en) + '</bdi> · <bdi>' + fmtSize(a.size, 'en') + '</bdi>')}"><bdi>${esc(s.label.ar)}</bdi> · <bdi>${fmtSize(a.size, 'ar')}</bdi></a>`; }).join('');
   const warn = p.status === 'test' ? B('p', { ar: 'هذه نسخة اختبار، وقد تجد فيها أخطاء.', en: 'This is a test version, and it may still have bugs.' }, 'class="warn"')
     : p.status === 'early' ? B('p', { ar: 'هذه نسخة مبكرة، وما زال العمل عليها مستمراً.', en: 'This is an early version, and work on it continues.' }, 'class="warn"') : '';
   return `<section class="dl plate" aria-labelledby="dlh"><span class="ticks"><i></i><i></i><i></i><i></i></span>
 ${B('h2', { ar: 'التنزيل', en: 'Download' }, 'id="dlh"')}
-<p class="ver"><span class="meas">${esc(r.tag)}</span> · ${BH('span', esc(fmtDate(r.date, 'ar')), esc(fmtDate(r.date, 'en')))}</p>
+<p class="ver"><bdi class="meas">${esc(r.tag)}</bdi> · ${BH('bdi', esc(fmtDate(r.date, 'ar')), esc(fmtDate(r.date, 'en')))}</p>
 ${warn}
 <p class="osnote" hidden data-platform="${p.platform}"></p>
 <div class="acts">${btns}${BH('a', 'كل النسخ', 'All versions', `class="ts-btn" href="${all}" rel="noopener"`)}</div>
