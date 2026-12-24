@@ -245,3 +245,8 @@ html.framed .bar .home { display: none; }
   .bar .want { flex: 1 1 100%; justify-content: center; min-height: 44px; font-size: 14px; }
   .bar .home, .bar button { flex: 1 1 auto; justify-content: center; }
 }
+
+/* a tablet, or the demo inside the site's shop page: keep the phone phone-sized */
+@media (min-width: 561px) and (max-width: 900px) {
+  .phone .device { width: 100%; max-width: 430px; margin-inline: auto; border-radius: 18px; }
+}
