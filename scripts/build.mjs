@@ -5,10 +5,11 @@
    No packages needed: Node 20 or newer. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://ahmadmhmdsy.github.io/techno-sham-site/';
-const V = '14'; // bump to make browsers load new CSS/JS
+const V = '15'; // bump to make browsers load new CSS/JS
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/projects.json'), 'utf8'));
 const relPath = path.join(ROOT, 'data/releases.json');
 let rel = fs.existsSync(relPath) ? JSON.parse(fs.readFileSync(relPath, 'utf8')) : { repos: {} };
@@ -179,7 +180,7 @@ function demoBlock(p) {
 ${B('h2', { ar: 'جرّبه الآن', en: 'Try it now' }, 'id="demoh"')}
 ${B('p', p.demoNote || { ar: 'يعمل العرض داخل متصفحك. اضغط الزر ليبدأ التحميل.', en: 'The demo runs inside your browser. Press the button to start loading it.' }, 'class="note"')}
 <div class="frame" data-src="${esc(p.demo)}" data-title="${esc(p.name.en)}"></div>
-<div class="acts">${BH('button', 'شغّل العرض هنا', 'Run the demo here', 'class="ts-btn wa" type="button" data-run')}${BH('a', 'افتحه في صفحة كاملة', 'Open it full screen', `class="ts-btn" href="${esc(p.demo)}" target="_blank" rel="noopener"`)}</div>
+<div class="acts">${BH('button', 'شغّل العرض هنا', 'Run the demo here', 'class="ts-btn wa" type="button" data-run')}${BH('a', 'افتحه في صفحة كاملة', 'Open it full screen', `class="ts-btn" ${demoHref(p.demo)} target="_blank" rel="noopener"`)}</div>
 </section>`;
 }
 function listBlock(items, title, id, tag = 'ul') {
@@ -254,12 +255,21 @@ ${lab}
 </main>` + foot(base);
 }
 
+/* our own demos open in the language of the page they were opened from */
+function demoHref(u) {
+  if (!u.startsWith('../')) return `href="${esc(u)}"`;
+  const q = u.includes('?') ? '&' : '?';
+  return `href="${esc(u + q + 'lang=ar')}" data-href-en="${esc(u + q + 'lang=en')}"`;
+}
+
 /* ---------- 5. write ---------- */
 if (process.argv.includes('--fetch')) await fetchReleases();
 const list = data.projects;
 fs.mkdirSync(path.join(ROOT, 'projects'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'projects/index.html'), indexPage());
 list.forEach((p, i) => { const d = path.join(ROOT, 'projects', p.id); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 'index.html'), projectPage(p, i, list)); });
+/* the pages search engines should know about; demos of made-up businesses stay out */
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'projects/', ...list.map(p => `projects/${p.id}/`)].map(u => `<url><loc>${esc(SITE + u)}</loc></url>`).join('\n')}\n</urlset>\n`);
 /* a small summary the home page reads for its project links */
 fs.writeFileSync(path.join(ROOT, 'data/summary.json'), JSON.stringify(list.map(p => { const r = p.repo ? rel.repos?.[p.repo] : null, a = r && p.assets ? pick(r, p.assets[0]) : null;
   return { id: p.id, tag: a ? r.tag : null, url: a ? a.url : null }; }), null, 1) + '\n');
