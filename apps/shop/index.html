@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>بيتنا: عرض حي لتطبيق المتجر</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="bar">
+  <h1 id="title"></h1>
+  <p><span id="about"></span> <a id="credits" href="credits.txt" target="_blank" rel="noopener"></a></p>
+  <div class="bar-actions">
+    <button type="button" id="reset"></button>
+    <button type="button" id="lang"></button>
+  </div>
+</header>
+
+<ol class="steps" id="steps"></ol>
+
+<div class="tabs2" role="tablist" id="tabs">
+  <button type="button" role="tab" id="tab-phone" aria-controls="phone" data-side="phone"></button>
+  <button type="button" role="tab" id="tab-desk" aria-controls="desk" data-side="desk"></button>
+</div>
+
+<main class="stage" data-side="phone">
+  <section class="phone shop" id="phone" aria-labelledby="cap-phone">
+    <h2 class="cap" id="cap-phone"></h2>
+    <div class="device">
+      <div class="push" id="push" hidden></div>
+      <div class="screen" id="screen"></div>
+      <div class="snack" id="snack" role="status"></div>
+    </div>
+  </section>
+
+  <section class="deskside" id="desk" aria-labelledby="cap-desk">
+    <h2 class="cap" id="cap-desk"></h2>
+    <div class="desk">
+      <div class="desk-body" id="deskbody"></div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </section>
+</main>
+<p class="visually-hidden" role="status" id="say"></p>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
