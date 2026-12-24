@@ -44,7 +44,7 @@ python3 -m http.server 8000
 2. In the repository, open Settings, then Pages, and choose "Deploy from a branch", branch `main`, folder `/ (root)`.
 3. The site appears at `https://<user>.github.io/<repo>/`.
 
-The live address is `https://ahmadmhmdsy.github.io/techno-sham-site/`. If the site moves to its own domain, change the canonical link, `og:url` and `og:image` in `index.html`.
+The live address is `https://ahmadmhmdsy.github.io/techno-sham-site/`. If the site moves to its own domain, change the canonical link, `og:url`, `og:image` and the `ld+json` block in `index.html`, and `SITE` in `scripts/build.mjs`, then run the build (it also writes `sitemap.xml`).
 
 ## Accessibility and motion
 
