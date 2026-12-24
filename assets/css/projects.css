@@ -74,7 +74,7 @@ html[lang=ar] .only-en,html[lang=en] .only-ar{display:none}
  .prow a{grid-template-columns:auto minmax(0,1fr)}.pmeta{grid-column:2;flex-direction:row;align-items:center;gap:12px}
 }
 /* products: templates you can try, and what comes soon */
-.s-template{color:var(--eng)}.s-soon{color:var(--brass)}
+.s-template,.s-live{color:var(--eng)}.s-soon{color:var(--brass)}
 .shot figcaption{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:8px 10px;background:#0A1424e6;color:var(--ink);font-size:13.5px;font-weight:600;text-align:center}
 .points.how{counter-reset:h}
 .points.how li{counter-increment:h;padding-inline-start:36px}
@@ -90,3 +90,7 @@ html[lang=ar] .only-en,html[lang=en] .only-ar{display:none}
 .scrbar .seg button+button{border-inline-start:1px solid var(--eng2)}
 .scrbar .seg button[aria-pressed=true]{background:var(--eng);color:#05211d}
 .scr .shot.tall{aspect-ratio:9/19.5}
+
+/* the wide picture after phone screens; its figcaption sits under it, not over it */
+.gal .shots.wide{padding-top:0}
+.gal .shots.wide .shot figcaption{position:static;background:none;color:var(--mut);font-weight:500;padding:8px 4px 0}

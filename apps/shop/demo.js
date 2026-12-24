@@ -12,7 +12,7 @@
   const W = {
     ar: {
       title: 'عرض حي لتطبيق المتجر', about: 'نسخة ويب من تطبيق أندرويد. ما تكتبه يبقى في متصفحك ولا يُرسَل إلى أحد.',
-      reset: 'ابدأ من جديد', lang: 'English', phone: 'هاتف الزبون', desk: 'لوحة المتجر', credits: 'مصادر الصور', newOne: 'جديد', atDesk: 'وصل الطلب إلى لوحة المتجر', openDesk: 'افتح اللوحة',
+      reset: 'ابدأ من جديد', lang: 'English', want: 'أريد هذا لمتجري', wantMsg: 'مرحباً، جرّبت عرض تطبيق المتجر على موقعكم، وأريد تطبيقاً مثله لمتجري.', site: 'موقع شام للتقنية', phone: 'هاتف الزبون', desk: 'لوحة المتجر', credits: 'مصادر الصور', newOne: 'جديد', atDesk: 'وصل الطلب إلى لوحة المتجر', openDesk: 'افتح اللوحة',
       steps: ['اختر منتجاً وأضفه إلى السلة', 'أكمل الطلب وأرسله', 'أكّد الطلب من لوحة المتجر', 'شاهد ما وصل إلى الزبون'],
       stepsDone: 'وصل التأكيد. جرّب التجهيز والتوصيل', stepOf: (a, b) => `الخطوة ${a} من ${b}`,
       home: 'الرئيسية', orders: 'طلباتي', cart: 'السلة', back: 'رجوع', seeAll: 'عرض الكل', cartN: n => `السلة، عدد القطع ${n}`,
@@ -38,7 +38,7 @@
     },
     en: {
       title: 'Shop app, live demo', about: 'A web version of the Android app. What you type stays in your browser and is sent to no one.',
-      reset: 'Start over', lang: 'العربية', phone: "Customer's phone", desk: 'Store desk', credits: 'Photo credits', newOne: 'New', atDesk: 'The order reached the store desk', openDesk: 'Open desk',
+      reset: 'Start over', lang: 'العربية', want: 'I want this for my shop', wantMsg: 'Hello, I tried the shop app demo on your site, and I want an app like it for my shop.', site: 'Techno-Sham website', phone: "Customer's phone", desk: 'Store desk', credits: 'Photo credits', newOne: 'New', atDesk: 'The order reached the store desk', openDesk: 'Open desk',
       steps: ['Pick a product and add it to the cart', 'Check out and place the order', 'Confirm it from the store desk', 'See what the customer gets'],
       stepsDone: 'Confirmed. Now try preparing and delivery', stepOf: (a, b) => `Step ${a} of ${b}`,
       home: 'Home', orders: 'My orders', cart: 'Cart', back: 'Back', seeAll: 'See all', cartN: n => `Cart, items: ${n}`,
@@ -399,6 +399,9 @@
     document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
     document.title = `${t(D.name)}: ${w.title}`;
     $('title').textContent = w.title; $('about').textContent = w.about; $('credits').textContent = w.credits; $('reset').textContent = w.reset; $('lang').textContent = w.lang; $('lang').lang = L === 'ar' ? 'en' : 'ar';
+    /* the contact button carries only a fixed line, never what the visitor typed in the demo */
+    const want = $('want'); want.textContent = w.want; want.href = `https://wa.me/${want.dataset.wa}?text=${encodeURIComponent(w.wantMsg)}`;
+    $('home').textContent = w.site; $('home').href = `../../?lang=${L}`;
     $('cap-phone').textContent = w.phone; $('cap-desk').textContent = w.desk;
     $('steps').innerHTML = w.steps.map((s, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}"${i === at ? ' aria-current="step"' : ''}><b aria-hidden="true">${i < at ? '✓' : i + 1}</b><span>${i === 3 && at === 3 ? w.stepsDone : s}</span></li>`).join('');
     for (const k of ['phone', 'desk']) {
@@ -427,6 +430,7 @@
   });
   setInterval(() => { if (!desk.open && desk.tab === 'pending' && inTab('pending').length && !$('deskbody').contains(document.activeElement)) deskView(); }, 30000);
 
+  try { if (window.top !== window) document.documentElement.classList.add('framed'); } catch (e) { document.documentElement.classList.add('framed'); }
   save();
   all();
 })();

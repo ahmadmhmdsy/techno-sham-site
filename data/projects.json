@@ -458,7 +458,7 @@
   {
    "id": "shop",
    "group": "product",
-   "status": "progress",
+   "status": "live",
    "platform": "android",
    "icon": "../../assets/work/icons/shop.svg",
    "name": {
@@ -521,51 +521,64 @@
     "ar": "أندرويد 8 أو أحدث",
     "en": "Android 8 or newer"
    },
+   "demo": "../../apps/shop/",
+   "demoNote": {
+    "ar": "متجر وهمي اسمه «بيتنا»، منتجاته وأسعاره وهمية. اطلب من هاتف الزبون، ثم أكّد الطلب من لوحة المتجر. ما تكتبه يبقى في متصفحك ولا يُرسَل إلى أحد. هذا العرض نسخة ويب، وتطبيق أندرويد نفسه ما زال قيد التطوير.",
+    "en": "A made-up store called Baitna, with invented products and prices. Order from the customer's phone, then confirm it from the store desk. What you type stays in your browser and is sent to no one. This demo is a web version; the Android app itself is still in development."
+   },
    "shots": {
     "ar": [
-     "../../assets/work/shop/look-1.jpg",
-     "../../assets/work/shop/look-2.jpg",
-     "../../assets/work/shop/look-3.jpg",
-     "../../assets/work/shop/look-4.jpg"
+     "../../assets/work/shop/demo-home-ar.jpg",
+     "../../assets/work/shop/demo-product-ar.jpg",
+     "../../assets/work/shop/demo-checkout-ar.jpg"
+    ],
+    "en": [
+     "../../assets/work/shop/demo-home-en.jpg",
+     "../../assets/work/shop/demo-product-en.jpg",
+     "../../assets/work/shop/demo-checkout-en.jpg"
     ]
    },
    "shotNames": [
     {
-     "ar": "الشكل 1: شناشيل",
-     "en": "Look 1: Shanasheel"
+     "ar": "الصفحة الرئيسية للمتجر",
+     "en": "The store's home page"
     },
     {
-     "ar": "الشكل 2: مطبخ المينا",
-     "en": "Look 2: Enamel kitchen"
+     "ar": "صفحة منتج: السعر والتوصيل وأسعار الكمية",
+     "en": "A product: price, delivery and quantity prices"
     },
     {
-     "ar": "الشكل 3: صفحة اكتشف",
-     "en": "Look 3: Discover feed"
-    },
-    {
-     "ar": "الشكل 4: الأقسام المعتادة",
-     "en": "Look 4: Category standard"
+     "ar": "إتمام الطلب دون حساب",
+     "en": "Checkout with no account"
     }
    ],
    "shotsTitle": {
-    "ar": "أربعة أشكال للمتجر نفسه",
-    "en": "Four looks for the same store"
+    "ar": "لقطات من العرض الحي",
+    "en": "Screens from the live demo"
    },
    "shotsNote": {
-    "ar": "رسوم من مرحلة التصميم لمتجر تجريبي اسمه «بيتنا»، وليست لقطات من التطبيق النهائي. يختار كل متجر شكله وألوانه.",
-    "en": "Design-stage drawings for a sample store called Baytna, not screenshots of the finished app. Each store picks its own look and colors."
+    "ar": "من متجر «بيتنا» الوهمي. الصور للتوضيح، وهي ملكية عامة.",
+    "en": "From the made-up Baitna store. Photos are for illustration and are public domain."
+   },
+   "shotWide": {
+    "ar": "../../assets/work/shop/demo-desk-ar.jpg",
+    "en": "../../assets/work/shop/demo-desk-en.jpg",
+    "name": {
+     "ar": "لوحة المتجر: أكّد الموظف الطلب، فوصل إشعار إلى هاتف الزبون.",
+     "en": "The store desk: staff confirmed the order, and the customer's phone got a notice."
+    }
    },
    "askLine": {
-    "ar": "تريد تطبيق متجر لعملك؟ نخبرك بما يجهز أولاً.",
-    "en": "Want a shop app for your business? We'll tell you what is ready first."
+    "ar": "تريد تطبيقاً مثله لمتجرك؟ نخبرك بما يجهز أولاً.",
+    "en": "Want an app like this for your shop? We'll tell you what is ready first."
    },
    "askBtn": {
-    "ar": "أريد تطبيق متجر",
-    "en": "I want a shop app"
+    "ar": "أريد هذا لمتجري",
+    "en": "I want this for my shop"
    },
    "askMsg": {
-    "ar": "مرحباً، أريد تطبيق متجر لعملي.",
-    "en": "Hello, I want a shop app for my business."
+    "ar": "مرحباً، جرّبت عرض تطبيق المتجر على موقعكم، وأريد تطبيقاً مثله لمتجري.",
+    "en": "Hello, I tried the shop app demo on your site, and I want an app like it for my shop."
    },
    "screens": {
     "dir": "../../assets/work/shop/screens/",
@@ -593,6 +606,42 @@
       }
      }
     ]
+   },
+   "looks": {
+    "shots": {
+     "ar": [
+      "../../assets/work/shop/look-1.jpg",
+      "../../assets/work/shop/look-2.jpg",
+      "../../assets/work/shop/look-3.jpg",
+      "../../assets/work/shop/look-4.jpg"
+     ]
+    },
+    "names": [
+     {
+      "ar": "الشكل 1: شناشيل",
+      "en": "Look 1: Shanasheel"
+     },
+     {
+      "ar": "الشكل 2: مطبخ المينا",
+      "en": "Look 2: Enamel kitchen"
+     },
+     {
+      "ar": "الشكل 3: صفحة اكتشف",
+      "en": "Look 3: Discover feed"
+     },
+     {
+      "ar": "الشكل 4: الأقسام المعتادة",
+      "en": "Look 4: Category standard"
+     }
+    ],
+    "title": {
+     "ar": "أربعة أشكال للمتجر نفسه",
+     "en": "Four looks for the same store"
+    },
+    "note": {
+     "ar": "رسوم من مرحلة التصميم لمتجر تجريبي اسمه «بيتنا»، وليست لقطات من التطبيق النهائي. يختار كل متجر شكله وألوانه.",
+     "en": "Design-stage drawings for a sample store called Baytna, not screenshots of the finished app. Each store picks its own look and colors."
+    }
    }
   },
   {

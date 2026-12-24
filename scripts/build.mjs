@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://ahmadmhmdsy.github.io/techno-sham-site/';
-const V = '15'; // bump to make browsers load new CSS/JS
+const V = '16'; // bump to make browsers load new CSS/JS
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/projects.json'), 'utf8'));
 const relPath = path.join(ROOT, 'data/releases.json');
 let rel = fs.existsSync(relPath) ? JSON.parse(fs.readFileSync(relPath, 'utf8')) : { repos: {} };
@@ -53,6 +53,7 @@ const STATUS = {
   progress: { ar: 'قيد التطوير', en: 'In progress' },
   demo: { ar: 'تجربة في المتصفح', en: 'Try it in the browser' },
   template: { ar: 'قالب يعمل، جرّبه الآن', en: 'Working template, try it now' },
+  live: { ar: 'عرض حي يعمل · التطبيق قيد التطوير', en: 'Working live demo · app in development' },
   soon: { ar: 'قريباً', en: 'Coming soon' }
 };
 const GROUPS = [
@@ -148,7 +149,7 @@ ${B('li', { ar: 'قد يظهر تنبيه «Windows protected your PC» لأن �
 </ol></details>`;
   return '';
 }
-function shotsBlock(p) {
+function shotsBlock(p, id = 'galh') {
   if (!p.shots) return '';
   const wide = p.platform === 'windows';
   const cap = (i, l) => p.shotNames?.[i] ? p.shotNames[i][l] : null;
@@ -157,14 +158,22 @@ function shotsBlock(p) {
   const have = u => !u.startsWith('../../') || fs.existsSync(path.join(ROOT, u.slice(6)));
   const ar = p.shots.ar.filter(have), en = (p.shots.en || p.shots.ar).filter(have);
   if (!ar.length) return '';
-  return `<section class="gal" aria-labelledby="galh">${B('h2', p.shotsTitle || { ar: 'لقطات من التطبيق', en: 'Screens from the app' }, 'id="galh"')}${p.shotsNote ? B('p', p.shotsNote, 'class="note"') : ''}
-${ar === en ? set(ar, 'ar', '') : set(ar, 'ar', 'only-ar') + set(en, 'en', 'only-en')}</section>`;
+  /* one wide picture after the phone screens, such as a store's desk beside the customer's phone */
+  const W = p.shotWide && have(p.shotWide.ar) ? p.shotWide : null;
+  const wideSet = l => `<div class="shots wide only-${l}" role="list"><figure role="listitem" class="dev-lap shot"><img src="${esc(W[l] || W.ar)}" alt="${esc(W.name[l])}" loading="lazy" decoding="async"><figcaption>${esc(W.name[l])}</figcaption></figure></div>`;
+  return `<section class="gal" aria-labelledby="${id}">${B('h2', p.shotsTitle || { ar: 'لقطات من التطبيق', en: 'Screens from the app' }, `id="${id}"`)}${p.shotsNote ? B('p', p.shotsNote, 'class="note"') : ''}
+${ar === en ? set(ar, 'ar', '') : set(ar, 'ar', 'only-ar') + set(en, 'en', 'only-en')}${W ? wideSet('ar') + wideSet('en') : ''}</section>`;
+}
+/* a second gallery on the same page, such as design drawings under the real screens */
+function looksBlock(p) {
+  if (!p.looks) return '';
+  return shotsBlock({ ...p, shots: p.looks.shots, shotNames: p.looks.names, shotsTitle: p.looks.title, shotsNote: p.looks.note, shotWide: null }, 'looksh');
 }
 function screensBlock(p) {
   if (!p.screens) return '';
   const S = p.screens, src = (set, l) => `${S.dir}${set.id}-${set.noTheme ? '' : 'light-'}${l}-x10.jpg`;
   const seg = (k, opts) => `<div class="seg" role="group" data-k="${k}">${opts.map(([v, lab], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}"${lab.ar ? ` data-en="${esc(esc(lab.en))}"` : ''}>${esc(lab.ar || lab)}</button>`).join('')}</div>`;
-  return `<section class="scr" aria-labelledby="scrh" data-dir="${esc(S.dir)}">${B('h2', { ar: 'شاشات حقيقية من التطبيق', en: 'Real screens from the app' }, 'id="scrh"')}
+  return `<section class="scr" aria-labelledby="scrh" data-dir="${esc(S.dir)}">${B('h2', { ar: 'شاشات من اختبارات التطبيق', en: 'Screens from the app\'s tests' }, 'id="scrh"')}
 ${B('p', { ar: 'لقطات من اختبارات واجهة التطبيق لمتجرين تجريبيين ببيانات تجريبية. المربعات مكان صور المنتجات لأن المتجر التجريبي بلا صور.', en: 'Captures from the app\'s interface tests for two sample stores with sample data. The empty boxes stand in for product photos, since the sample stores have none.' }, 'class="note"')}
 <div class="scrbar">
 ${seg('l', [['ar', 'العربية'], ['ckb', 'کوردی'], ['en', 'English']])}
@@ -213,8 +222,9 @@ ${B('p', p.line, 'class="lead"')}</div>
 <div class="pgrid">
 <div class="pcol">
 ${demoBlock(p)}
-${screensBlock(p)}
 ${shotsBlock(p)}
+${screensBlock(p)}
+${looksBlock(p)}
 <section aria-labelledby="whath">${B('h2', { ar: 'ما يقدّمه', en: 'What it does' }, 'id="whath"')}
 <ul class="points">${p.points.map(x => B('li', x)).join('')}</ul>
 ${p.requires ? `<p class="req"><b>${BH('span', 'يحتاج:', 'Needs:')}</b> ${B('span', p.requires)}</p>` : ''}

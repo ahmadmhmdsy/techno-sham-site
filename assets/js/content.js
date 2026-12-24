@@ -14,6 +14,8 @@ window.TS = (() => {
   let RM = mq.matches;
   let L = 'ar';
   try { L = localStorage.getItem('ts-lang') || 'ar'; } catch (e) {}
+  /* a link can open the site in a language, as the shop demo's link back does */
+  { const q = new URLSearchParams(location.search).get('lang'); if (q === 'ar' || q === 'en') { L = q; try { localStorage.setItem('ts-lang', q); } catch (e) {} } }
   const subs = [];
   const t = o => (o && typeof o === 'object') ? (o[L] ?? o.en) : o;
 
@@ -37,9 +39,10 @@ window.TS = (() => {
       tag: { ar: 'قالب ويب يعمل · عيادة وهمية للعرض', en: 'Working web template · made-up clinic' },
       shot: { ar: 'assets/work/clinic-ar.jpg', en: 'assets/work/clinic-en.jpg' } },
     { id: 'shop', kind: 'mobile', page: 'shop', cta: { ar: 'تفاصيل المتجر', en: 'About the shop app' }, name: { ar: 'تطبيق متجر', en: 'Shop app' },
-      line: { ar: 'يطلب الزبون دون حساب ويدفع عند الاستلام، ويؤكد فريقك الطلب باتصال.', en: 'Customers order without an account and pay on delivery, and your team confirms by call.' },
-      tag: { ar: 'تطبيق أندرويد · قيد التطوير · رسم تصميم لمتجر تجريبي', en: 'Android app · in progress · design drawing for a sample store' },
-      shot: 'assets/work/shop/look-1.jpg' },
+      try: { href: 'apps/shop/', ar: 'جرّب العرض الحي', en: 'Try the live demo' },
+      line: { ar: 'يطلب الزبون دون حساب ويدفع عند الاستلام، ويؤكد متجرك الطلب من لوحته.', en: 'Customers order without an account and pay on delivery, and your store confirms from its desk.' },
+      tag: { ar: 'تطبيق أندرويد قيد التطوير · عرض حي يعمل في المتصفح لمتجر وهمي', en: 'Android app in development · working live demo of a made-up store' },
+      shot: { ar: 'assets/work/shop/demo-home-ar.jpg', en: 'assets/work/shop/demo-home-en.jpg' } },
     { id: 'sirrak', kind: 'android', page: 'sirrak', name: { ar: 'سِرّك', en: 'Sirrak' },
       line: { ar: 'مساعد ذكي بالعربية يعمل دون إنترنت، ولا يرفع شيئاً من بياناتك.', en: 'An Arabic AI assistant that works offline and uploads nothing.' },
       tag: { ar: 'تطبيق أندرويد · ذكاء اصطناعي على الجهاز', en: 'Android app · on-device AI' },
