@@ -1,26 +1,26 @@
 {
- "generated": "2026-12-24T10:27:23.187Z",
+ "generated": "2026-12-25T10:39:19.604Z",
  "source": "GitHub API, latest full release of each repo",
  "repos": {
   "sirrak": {
-   "tag": "v2.10.0",
-   "date": "2026-12-23",
-   "page": "https://github.com/ahmadmhmdsy/sirrak/releases/tag/v2.10.0",
+   "tag": "v2.10.1",
+   "date": "2026-12-24",
+   "page": "https://github.com/ahmadmhmdsy/sirrak/releases/tag/v2.10.1",
    "assets": [
     {
      "name": "app-libre-release.apk",
-     "size": 165446959,
-     "url": "https://github.com/ahmadmhmdsy/sirrak/releases/download/v2.10.0/app-libre-release.apk"
+     "size": 165446147,
+     "url": "https://github.com/ahmadmhmdsy/sirrak/releases/download/v2.10.1/app-libre-release.apk"
     },
     {
      "name": "app-play-release.aab",
-     "size": 74222019,
-     "url": "https://github.com/ahmadmhmdsy/sirrak/releases/download/v2.10.0/app-play-release.aab"
+     "size": 74228247,
+     "url": "https://github.com/ahmadmhmdsy/sirrak/releases/download/v2.10.1/app-play-release.aab"
     },
     {
      "name": "SHA256SUMS",
-     "size": 177,
-     "url": "https://github.com/ahmadmhmdsy/sirrak/releases/download/v2.10.0/SHA256SUMS"
+     "size": 175,
+     "url": "https://github.com/ahmadmhmdsy/sirrak/releases/download/v2.10.1/SHA256SUMS"
     }
    ]
   },
