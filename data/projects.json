@@ -146,8 +146,8 @@
      "en": "The next open time shows beside each doctor."
     },
     {
-     "ar": "لا يطلب سبب الزيارة ولا أي معلومة صحية: الاسم والهاتف فقط.",
-     "en": "It asks no reason for the visit and no health details: only a name and a phone number."
+     "ar": "لا يطلب سبب الزيارة ولا أي معلومة صحية: الاسم والهاتف، ولمن الموعد، وهل هي أول زيارة أو مراجعة.",
+     "en": "It asks no reason for the visit and no health details: only a name, a phone number, who the visit is for, and whether it is a first visit or a follow-up."
     },
     {
      "ar": "التأكيد بيد العيادة: الطلب يصل إلى واتساب، والعيادة ترد بالموعد.",
@@ -491,7 +491,7 @@
      "en": "A web dashboard for products, stock, prices and orders."
     },
     {
-     "ar": "صور خفيفة، ويعمل على الشبكات البطيئة والهواتف المتوسطة.",
+     "ar": "صور خفيفة، ومصمَّم للشبكات البطيئة والهواتف المتوسطة.",
      "en": "Light images, built for slow networks and mid-range phones."
     },
     {
@@ -718,8 +718,8 @@
     "en": "Sirrak"
    },
    "line": {
-    "ar": "مساعد ذكي بالعربية والإنجليزية يعمل على هاتفك دون إنترنت: محادثة، وإملاء، وأسئلة عن مستنداتك.",
-    "en": "A private Arabic and English AI assistant that runs on your phone: chat, dictation and questions about your documents."
+    "ar": "مساعد ذكي خاص بالعربية والإنجليزية يعمل على هاتفك دون إنترنت بعد تنزيل النموذج: محادثة، وإملاء، وأسئلة عن مستنداتك.",
+    "en": "A private Arabic and English AI assistant that runs on your phone, offline once its model is downloaded: chat, dictation and questions about your documents."
    },
    "points": [
     {
@@ -740,8 +740,8 @@
     }
    ],
    "requires": {
-    "ar": "أندرويد 9 أو أحدث، معالج 64 بت (arm64)",
-    "en": "Android 9 or newer, 64-bit (arm64)"
+    "ar": "أندرويد 9 أو أحدث، ومعالج 64 بت (arm64)، ونموذج محادثة تنزّله مرة واحدة من داخل التطبيق",
+    "en": "Android 9 or newer, 64-bit (arm64), and a chat model you download once inside the app"
    },
    "repo": "sirrak",
    "site": "https://ahmadmhmdsy.github.io/sirrak/",
@@ -892,8 +892,8 @@
     "en": "Sigha"
    },
    "line": {
-    "ar": "محوّل ملفات على هاتفك: 48 صيغة و32 محوّلاً، والتحويل كله على الجهاز.",
-    "en": "A file converter on your phone: 48 formats and 32 converters, all converted on the device."
+    "ar": "محوّل ملفات على هاتفك: يحوّل من 39 صيغة إلى 25 صيغة، والتحويل كله على الجهاز.",
+    "en": "A file converter on your phone: it converts from 39 formats to 25, all on the device."
    },
    "points": [
     {
@@ -901,8 +901,8 @@
      "en": "Nothing is uploaded, with no account, ads or analytics."
     },
     {
-     "ar": "بالعربية والإنجليزية، من اليمين إلى اليسار.",
-     "en": "In Arabic and English, right to left."
+     "ar": "بالعربية من اليمين إلى اليسار، وبالإنجليزية.",
+     "en": "In Arabic, right to left, and in English."
     },
     {
      "ar": "مفتوح المصدر بترخيص Apache-2.0.",
@@ -950,8 +950,8 @@
     "en": "Sada"
    },
    "line": {
-    "ar": "تحويل الكلام العربي إلى نص على ويندوز، دون إنترنت.",
-    "en": "Arabic speech to text on Windows, fully offline."
+    "ar": "تحويل الكلام العربي إلى نص على ويندوز، دون إنترنت بعد تنزيل النموذج مرة واحدة.",
+    "en": "Arabic speech to text on Windows, offline after a one-time model download."
    },
    "points": [
     {
@@ -968,8 +968,8 @@
     }
    ],
    "requires": {
-    "ar": "ويندوز 10 أو 11 (64 بت)",
-    "en": "Windows 10 or 11 (64-bit)"
+    "ar": "ويندوز 10 أو 11 (64 بت)، ونموذج يُنزَّل مرة واحدة (الموصى به نحو 1.6 غيغابايت)",
+    "en": "Windows 10 or 11 (64-bit), and a model downloaded once (about 1.6 GB for the recommended one)"
    },
    "repo": "sada",
    "site": "https://ahmadmhmdsy.github.io/sada/",
@@ -1025,8 +1025,8 @@
     }
    ],
    "requires": {
-    "ar": "أندرويد",
-    "en": "Android"
+    "ar": "أندرويد 8 أو أحدث",
+    "en": "Android 8 or newer"
    },
    "repo": "BookEra",
    "assets": [
@@ -1046,12 +1046,12 @@
    "status": "progress",
    "platform": "android",
    "name": {
-    "ar": "رفيق",
-    "en": "Rafiq"
+    "ar": "رفيق الشام",
+    "en": "RafiqSham"
    },
    "line": {
-    "ar": "شغّل وكلاء البرمجة على حاسوبك من هاتفك، ووافق على كل خطوة من الهاتف.",
-    "en": "Start coding agents on your PC from your phone, and approve each step from the phone."
+    "ar": "شغّل وكلاء البرمجة على حاسوبك من هاتفك، ووافق من الهاتف على ما يحتاج موافقتك.",
+    "en": "Start coding agents on your PC from your phone, and approve what needs your OK from the phone."
    },
    "points": [
     {
@@ -1074,6 +1074,10 @@
    "repo": "Rafiq",
    "shots": {
     "ar": [
+     "https://raw.githubusercontent.com/ahmadmhmdsy/Rafiq/main/docs/images/tasks-arabic.png",
+     "https://raw.githubusercontent.com/ahmadmhmdsy/Rafiq/main/docs/images/approval-alert.png"
+    ],
+    "en": [
      "https://raw.githubusercontent.com/ahmadmhmdsy/Rafiq/main/docs/images/tasks.png",
      "https://raw.githubusercontent.com/ahmadmhmdsy/Rafiq/main/docs/images/approval-alert.png"
     ]
@@ -1263,7 +1267,7 @@
    "repo": "agent-context-template",
    "line": {
     "ar": "حزمة سياق جاهزة لوكلاء البرمجة، مع فاحص ينبّهك حين تتقادم المستندات.",
-    "en": "A drop-in context pack for coding agents, with a validator that fails when the documents go stale."
+    "en": "A drop-in context pack for coding agents, with a validator that flags documents that have gone stale."
    }
   },
   {

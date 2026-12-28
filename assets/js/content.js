@@ -88,19 +88,19 @@ window.TS = (() => {
   ];
   const faq = [
     { q: { ar: 'كم يكلّف الموقع أو التطبيق؟', en: 'How much does a site or app cost?' },
-      a: { ar: 'يتبع السعر حجم العمل: عدد الصفحات أو الشاشات، واللغات، وهل تحتاج لوحة تحكم. صف مشروعك في الأسفل، ونرد عليك بخطة ونطاق سعر قبل أي عمل.', en: 'The price follows the size of the work: how many pages or screens, which languages, and whether you need a dashboard. Describe your project below, and we reply with a plan and a price range before any work.' } },
+      a: { ar: 'يعتمد السعر على حجم العمل: عدد الصفحات أو الشاشات، واللغات، وهل تحتاج لوحة تحكم. صف مشروعك في الأسفل، ونرد عليك بخطة ونطاق سعر قبل أي عمل.', en: 'The price depends on the size of the work: how many pages or screens, which languages, and whether you need a dashboard. Describe your project below, and we reply with a plan and a price range before any work.' } },
     { q: { ar: 'كم يستغرق العمل؟', en: 'How long does it take?' },
-      a: { ar: 'يتبع الحجم أيضاً. حين نتفق على ما نبنيه، نعطيك موعداً لكل مرحلة من المراحل الأربع.', en: 'That also follows the size. Once we agree on what we build, we give you a date for each of the four stages.' } },
+      a: { ar: 'يعتمد على الحجم أيضاً. حين نتفق على ما نبنيه، نعطيك موعداً لكل مرحلة من المراحل الأربع.', en: 'That also depends on the size. Once we agree on what to build, we give you a date for each of the four stages.' } },
     { q: { ar: 'هل أحتاج إلى شراء استضافة أو اسم نطاق؟', en: 'Do I need to buy hosting or a domain name?' },
-      a: { ar: 'يمكن أن يبدأ الموقع على استضافة مجانية مثل GitHub Pages، وهذا الموقع نفسه عليها. اسم النطاق الخاص (مثل yourname.com) اختياري، ويُدفع سنوياً لجهة التسجيل.', en: 'A site can start on free hosting such as GitHub Pages, which this site runs on. A domain of your own (like yourname.com) is optional and is paid yearly to the registrar.' } },
+      a: { ar: 'تحتاج إلى استضافة. كلفتها قليلة للموقع الصغير، ونختارها ونجهّزها معك. اسم النطاق الخاص (مثل yourname.com) اختياري، ويُدفع سنوياً لجهة التسجيل.', en: 'You need hosting. A small site costs little to host, and we choose and set it up with you. A domain of your own (like yourname.com) is optional and is paid yearly to the registrar.' } },
     { q: { ar: 'هل يُنشر التطبيق على Google Play؟', en: 'Will the app be on Google Play?' },
       a: { ar: 'نعم، باسمك وفي حسابك على Google Play. تأخذ Google رسماً قدره 25 دولاراً مرة واحدة لفتح الحساب. وإن كان الحساب شخصياً وجديداً، تطلب Google أن يجرّب التطبيق 12 شخصاً على الأقل مدة 14 يوماً متواصلة قبل نشره للجميع، فنحسب ذلك في الموعد. ويمكن أيضاً تثبيت التطبيق مباشرة من ملف APK.', en: 'Yes, under your name and in your own Google Play account. Google charges a one-time $25 fee to open the account. If it is a new personal account, Google also wants at least 12 people to test the app for 14 days in a row before it goes public, so we plan for that in the schedule. The app can also be installed directly from an APK file.' } },
     { q: { ar: 'كيف تصلني الطلبات والمواعيد؟', en: 'How do orders and bookings reach me?' },
       a: { ar: 'على واتساب مباشرة، كما في قائمة المطعم وحجز العيادة، أو في لوحة تحكم حين يكبر عملك.', en: 'Straight to WhatsApp, as in the restaurant menu and clinic booking, or in a dashboard as your business grows.' } },
     { q: { ar: 'هل أستطيع تعديل الأسعار والمحتوى بنفسي؟', en: 'Can I change prices and content myself?' },
-      a: { ar: 'نعم. في القوالب تكون الأسعار كلها في ملف واحد، وفي المتجر تعدّلها من لوحة التحكم. ونعدّلها لك إن أردت.', en: 'Yes. In the templates all prices sit in one file, and in the shop app you change them in the dashboard. We can also change them for you.' } },
+      a: { ar: 'نعم. في القوالب تكون الأسعار كلها في ملف واحد. وفي تطبيق المتجر، وهو قيد التطوير، ستعدّلها من لوحة التحكم. ونعدّلها لك إن أردت.', en: 'Yes. In the templates all prices sit in one file. In the shop app, still in development, you will change them in the dashboard. We can also change them for you.' } },
     { q: { ar: 'بأي لغات يكون العمل؟', en: 'Which languages do you build in?' },
-      a: { ar: 'بالعربية والإنجليزية في كل ما نبنيه، ونضيف الكردية (السورانية) حين تحتاجها، كما في تطبيق المتجر.', en: 'Arabic and English in everything we build, and Kurdish (Sorani) when you need it, as in the shop app.' } }
+      a: { ar: 'بالعربية والإنجليزية في كل مشروع نبنيه لعملائنا، ونضيف الكردية (السورانية) حين تحتاجها، كما في تطبيق المتجر.', en: 'Arabic and English in every client project, and Kurdish (Sorani) when you need it, as in the shop app.' } }
   ];
 
   const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

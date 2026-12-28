@@ -315,7 +315,7 @@ window.SHOP = {
     "en": "Large stock pot, 8 L"
    },
    "about": {
-    "ar": "للعزايم والطبخات الكبيرة: تمن، مرق، وشوربة للعائلة.",
+    "ar": "للولائم والطبخات الكبيرة: أرز ومرق وشوربة للعائلة.",
     "en": "For big family meals: rice, stews and soups."
    },
    "img": "img/demo3-pot-8.webp",
@@ -371,7 +371,7 @@ window.SHOP = {
    "age": 18,
    "sales": 16,
    "name": {
-    "ar": "محمصة خبز شريحتين",
+    "ar": "محمصة خبز لشريحتين",
     "en": "Two-slice toaster"
    },
    "about": null,
@@ -653,7 +653,7 @@ window.SHOP = {
     "en": "Wicker bread basket"
    },
    "about": {
-    "ar": "الأكل في الصورة للتوضيح.",
+    "ar": "الطعام في الصورة للتوضيح ولا يأتي مع السلة.",
     "en": "The food in the photo is not included."
    },
    "img": "img/demo3-brd-bsk.webp",
@@ -670,7 +670,7 @@ window.SHOP = {
    "sales": 10,
    "name": {
     "ar": "سلتان منسوجتان ملونتان",
-    "en": "Colourful woven baskets, set of 2"
+    "en": "Colorful woven baskets, set of 2"
    },
    "about": null,
    "img": "img/demo3-bsk-2.webp",
@@ -737,7 +737,7 @@ window.SHOP = {
    "age": 5,
    "sales": 4,
    "name": {
-    "ar": "مفرش طاولة طويل (رَنَر)",
+    "ar": "مفرش طاولة طويل",
     "en": "Table runner"
    },
    "about": null,
@@ -863,7 +863,7 @@ window.SHOP = {
    "sales": 20,
    "name": {
     "ar": "ممسحة أرضيات مايكروفايبر",
-    "en": "Microfibre floor mop"
+    "en": "Microfiber floor mop"
    },
    "about": null,
    "img": "img/demo3-mop-mf.webp",

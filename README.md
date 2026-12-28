@@ -1,8 +1,8 @@
 # Techno-Sham website · شام للتقنية
 
-The showcase site for Techno-Sham, a web and app studio in Iraq. One page, Arabic first with an English switch, in the "astrolabe of light" look: night ground, engraved teal lines, brass gold, Reem Kufi headings and one astrolabe ring that turns as you scroll.
+The showcase site for Techno-Sham, a web and app studio in Iraq. A home page, a page for each project and working template demos, Arabic first with an English switch, in the "astrolabe of light" look: night ground, engraved teal lines, brass gold, Reem Kufi headings and one astrolabe ring that turns as you scroll.
 
-Plain HTML, CSS and JavaScript. No build step, no framework, no paid service.
+Plain HTML, CSS and JavaScript. No framework and no paid service. One small script (`scripts/build.mjs`) writes the project pages.
 
 ## Chapters
 
@@ -10,7 +10,8 @@ Plain HTML, CSS and JavaScript. No build step, no framework, no paid service.
 2. **The work:** each project plays inside a phone or laptop as you scroll.
 3. **How we work:** a screen goes from sketch to design to code to live.
 4. **Services:** a still dial; the service you scroll to lights up.
-5. **Start:** three taps write the visitor's WhatsApp message.
+5. **Questions and promises:** the four promises and the FAQ.
+6. **Start:** a few taps write the visitor's WhatsApp message.
 
 ## Edit the content
 
@@ -27,8 +28,8 @@ Everything a non-developer changes is in `assets/js/content.js`:
 - `node scripts/build.mjs` writes `projects/index.html` (all projects) and one page per project in `projects/<id>/`. Run it after editing `projects.json`.
 - `.github/workflows/releases.yml` runs every day at 06:17 Baghdad time. It asks GitHub for each repo's latest full release (`node scripts/build.mjs --fetch`), updates `data/releases.json` and the pages, and commits them, so Download always points at the newest file. Run it by hand from the Actions tab right after you publish a release.
 - Download buttons link to the exact file of the latest release, so file names can change between versions. Releases marked "pre-release" or "draft" are skipped.
-- A project with no release yet (BookEra, Rafiq) shows "no version yet" and a GitHub link; its Download button appears by itself after its first release and the next daily run.
-- `status` in `projects.json`: `released`, `early` (early version note), `test` (test version note), `progress` (no release yet) or `demo` (runs in the browser).
+- A project with no release yet (BookEra, RafiqSham) shows "no version yet" and a GitHub link; its Download button appears by itself after its first release and the next daily run.
+- `status` in `projects.json`: `released`, `early` (early version note), `test` (test version note), `progress` (no release yet), `demo` (a model to try in the browser), `template` (a working template), `live` (a live demo of an app in development) or `soon` (coming soon).
 
 ## Run it locally
 

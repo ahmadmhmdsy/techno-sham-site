@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://ahmadmhmdsy.github.io/techno-sham-site/';
-const V = '16'; // bump to make browsers load new CSS/JS
+const V = '17'; // bump to make browsers load new CSS/JS
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/projects.json'), 'utf8'));
 const relPath = path.join(ROOT, 'data/releases.json');
 let rel = fs.existsSync(relPath) ? JSON.parse(fs.readFileSync(relPath, 'utf8')) : { repos: {} };
@@ -37,7 +37,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 /* one element, Arabic inside, English in data-en (content.js swaps them) */
 const B = (tag, o, attrs = '') => `<${tag}${attrs ? ' ' + attrs : ''} data-en="${esc(esc(o.en))}">${esc(o.ar)}</${tag}>`;
 const BH = (tag, ar, en, attrs = '') => `<${tag}${attrs ? ' ' + attrs : ''} data-en="${esc(en)}">${ar}</${tag}>`;
-const fmtDate = (d, l) => { if (!d) return ''; try { return new Intl.DateTimeFormat(l === 'ar' ? 'ar' : 'en-GB', { dateStyle: 'long', numberingSystem: 'latn' }).format(new Date(d + 'T12:00:00Z')); } catch { return d; } };
+const fmtDate = (d, l) => { if (!d) return ''; try { return new Intl.DateTimeFormat(l === 'ar' ? 'ar-IQ' : 'en-GB', { dateStyle: 'long', numberingSystem: 'latn' }).format(new Date(d + 'T12:00:00Z')); } catch { return d; } };
 const fmtSize = (b, l) => { const mb = b / 1e6; const n = mb >= 10 ? Math.round(mb) : mb.toFixed(1); return l === 'ar' ? `${n} ميغابايت` : `${n} MB`; };
 function pick(release, spec) {
   if (!release) return null;
@@ -60,7 +60,7 @@ const GROUPS = [
   ['product', { ar: 'منتجات نجهّزها لعملك', en: 'Products we set up for your business' }],
   ['app', { ar: 'تطبيقات تنزّلها الآن', en: 'Apps you can download' }],
   ['progress', { ar: 'قيد التطوير', en: 'In progress' }],
-  ['model', { ar: 'نماذج عربية صغيرة تعمل في المتصفح', en: 'Small Arabic models that run in your browser' }]
+  ['model', { ar: 'نماذج عربية صغيرة تجرّبها في المتصفح', en: 'Small Arabic models to try in your browser' }]
 ];
 const ICON_FALLBACK = '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#2EC4B6" stroke-width="2"><rect x="9" y="9" width="22" height="22" rx="2"/><rect x="9" y="9" width="22" height="22" rx="2" transform="rotate(45 20 20)"/></g></svg>';
 /* local icons are written for project pages (two levels down); the list page is one level down */
@@ -259,7 +259,7 @@ ${B('p', { ar: 'مشاريع مفتوحة المصدر نبني بها ونجر�
 <main id="main" class="wrap pmain">
 <nav class="crumbs" aria-label="مسار الصفحة" data-label-en="Breadcrumb">${BH('a', 'الرئيسية', 'Home', `href="${base}"`)}</nav>
 <header class="ihead">${B('h1', { ar: 'كل أعمالنا', en: 'All our work' }, 'class="disp"')}
-${B('p', { ar: 'منتجات نجهّزها لعملك، وتطبيقات تنزّلها وتجرّبها، ونماذج تعمل في متصفحك، وأدوات مفتوحة المصدر. أزرار التنزيل تجلب أحدث نسخة دائماً.', en: 'Products we set up for your business, apps to download and try, models that run in your browser, and open-source tools. Download buttons always fetch the newest version.' }, 'class="lead"')}</header>
+${B('p', { ar: 'منتجات نجهّزها لعملك، وتطبيقات تنزّلها وتجرّبها، ونماذج تجرّبها في متصفحك، وأدوات مفتوحة المصدر. أزرار التنزيل تجلب آخر إصدار كامل، ونحدّثها كل يوم.', en: 'Products we set up for your business, apps to download and try, models to try in your browser, and open-source tools. Download buttons fetch the latest full release and are updated daily.' }, 'class="lead"')}</header>
 ${groups}
 ${lab}
 </main>` + foot(base);

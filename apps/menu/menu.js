@@ -6,7 +6,8 @@
     sample: { ar: 'مطعم وهمي للعرض: الأطباق والأسعار أمثلة. هذا قالب نبنيه لمطعمك بأطباقك وأسعارك.', en: 'A made-up restaurant for show: the dishes and prices are examples. We build this for your restaurant with your own menu.' },
     sampleLink: { ar: 'عن هذا القالب', en: 'About this template' },
     open: { ar: 'مفتوح الآن', en: 'Open now' }, closed: { ar: 'مغلق الآن', en: 'Closed now' },
-    opens: { ar: 'يفتح الساعة', en: 'Opens at' },
+    opens: { ar: 'يفتح الساعة', en: 'Opens at' }, closedToday: { ar: 'مغلق اليوم', en: 'Closed today' }, daysOff: { ar: 'مغلق يوم', en: 'closed on' },
+    days: { ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] },
     search: { ar: 'ابحث في القائمة', en: 'Search the menu' },
     noHits: { ar: 'لا يوجد طبق بهذا الاسم.', en: 'No dish by that name.' },
     cats: { ar: 'أقسام القائمة', en: 'Menu sections' },
@@ -52,7 +53,8 @@
     const g = k => p.find(x => x.type === k)?.value, day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday'));
     const now = +g('hour') * 60 + +g('minute'), m = s => { const [a, b] = s.split(':'); return +a * 60 + +b; };
     const o = m(h.open), c = m(h.close), inHours = c > o ? now >= o && now < c : now >= o || now < c;
-    return { open: inHours && !(h.closedDays || []).includes(day), at: h.open };
+    const off = h.closedDays || [], today = off.includes(day), passed = c > o && now >= c;
+    return { open: inHours && !today, today, at: passed && off.includes((day + 1) % 7) ? null : h.open };
   }
   const unit = l => { const it = byId(l.id); let p = it.price; (it.options || []).forEach(o => (l.pick[o.id] || []).forEach(i => p += o.choices[i]?.add || 0)); return p; };
   const subtotal = () => cart.reduce((s, l) => s + unit(l) * l.q, 0);
@@ -67,12 +69,12 @@
     $('#skip').textContent = t(W.skip);
     $('#mark').textContent = t(M.mark); $('#bizName').textContent = t(M.name); $('#tagline').textContent = t(M.tagline);
     const s = openState(), pill = $('#openPill');
-    if (s) { pill.className = 'pill ' + (s.open ? 'open' : 'closed'); pill.innerHTML = s.open ? esc(t(W.open)) : `${esc(t(W.closed))} · ${esc(t(W.opens))} <bdi dir="ltr">${esc(s.at)}</bdi>`; } else pill.hidden = true;
+    if (s) { pill.className = 'pill ' + (s.open ? 'open' : 'closed'); pill.innerHTML = s.open ? esc(t(W.open)) : s.today ? esc(t(W.closedToday)) : esc(t(W.closed)) + (s.at ? ` · ${esc(t(W.opens))} <bdi dir="ltr">${esc(s.at)}</bdi>` : ''); } else pill.hidden = true;
     $('#langBtn').textContent = ar ? 'EN' : 'ع'; $('#langBtn').lang = ar ? 'en' : 'ar'; $('#langBtn').setAttribute('aria-label', ar ? 'English' : 'العربية');
     $('#sample').hidden = !M.sample; $('#sampleTxt').textContent = t(W.sample); $('#sampleLink').textContent = t(W.sampleLink);
     $('#cats').setAttribute('aria-label', t(W.cats));
     $('#q').placeholder = t(W.search); $('#qLabel').textContent = t(W.search); $('#noHits').textContent = t(W.noHits);
-    $('#foot').innerHTML = `${esc(t(W.hours))}: <bdi dir="ltr">${esc(M.hours.open)}–${esc(M.hours.close)}</bdi> · <a href="../../">${esc(t(W.by))}</a>`;
+    $('#foot').innerHTML = `${esc(t(W.hours))}: <bdi dir="ltr">${esc(M.hours.open)}–${esc(M.hours.close)}</bdi>${(M.hours.closedDays || []).length ? (ar ? '، ' : ', ') + esc(t(W.daysOff)) + ' ' + M.hours.closedDays.map(d => esc(t(W.days)[d])).join(ar ? '، ' : ', ') : ''} · <a href="../../">${esc(t(W.by))}</a>`;
     ['itemX', 'cartX'].forEach(id => $('#' + id).setAttribute('aria-label', t(W.close)));
   }
   function tags(it) { return (it.tags || []).map(k => `<span class="tag ${k}">${esc(t(W[k]))}</span>`).join(''); }
